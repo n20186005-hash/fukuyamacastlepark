@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import { attractions, attractionGroups } from '../data/attractions';
+import type { Locale } from '../i18n';
+import { routes } from '../data/routes';
+const { locale, slug } = Astro.props as { locale: Locale; slug: string };
+const place = attractions.find((item) => item.slug === slug)!;
+const p = place[locale];
+const prefix = locale === 'ja' ? '' : `/${locale}`;
+const url = `https://fukuyamacastlepark.com${prefix}/guides/${slug}/`;
+const group = attractionGroups.find(g => g.slugs.includes(slug))!;
+const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}`;
+const labels = {
+ ja:{home:'福山城公園',near:'周辺を探索',about:'この施設について',visit:'訪問案内',address:'所在地',access:'交通',hours:'開館と休館',fee:'料金',feature:'見どころ',note:'訪問前に',map:'地図・口コミを開く',official:'公式情報を確認',faq:'よくある質問',q1:'福山駅からどう行きますか？',q2:'入館料はいくらですか？',q3:'休館日はありますか？',image:'現地写真は準備中です。',back:'福山城公園へ戻る'},
+ zh:{home:'福山城公園',near:'探索周邊',about:'關於此設施',visit:'參觀資訊',address:'地址',access:'交通',hours:'開館與休館',fee:'費用',feature:'看點',note:'出發前',map:'開啟地圖與評論',official:'查看官方資訊',faq:'常見問題',q1:'如何從福山站前往？',q2:'入館費多少？',q3:'何時休館？',image:'現場照片準備中。',back:'返回福山城公園'},
+ en:{home:'Fukuyama Castle Park',near:'Explore nearby',about:'About this venue',visit:'Plan your visit',address:'Address',access:'Getting there',hours:'Hours and closures',fee:'Admission',feature:'Highlights',note:'Before you go',map:'Open map and reviews',official:'Official visitor information',faq:'Frequently asked questions',q1:'How do I get there from Fukuyama Station?',q2:'How much is admission?',q3:'When is it closed?',image:'A photograph of this place is being prepared.',back:'Back to Fukuyama Castle Park'}
+}[locale];
+---
+<!doctype html><html lang={locale === 'zh' ? 'zh-Hant' : locale}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{p.name} | {labels.home}</title><meta name="description" content={p.about}/><link rel="canonical" href={url}/>{(['ja','zh','en'] as const).map(l => <link rel="alternate" hreflang={l === 'zh' ? 'zh-Hant' : l} href={`https://fukuyamacastlepark.com${l === 'ja' ? '' : `/${l}`}/guides/${slug}/`}/>)}<link rel="alternate" hreflang="x-default" href={`https://fukuyamacastlepark.com/guides/${slug}/`}/></head>
+<body><header class="site-header attraction-header"><div class="shell site-header__inner"><a class="brand" href={`${prefix}/`}><span class="brand__mon">福</span><span>{labels.home}</span></a><nav class="site-nav"><a href="#visit">{labels.visit}</a></nav><div class="lang-switch">{(['ja','zh','en'] as const).map(l => <a class:list={['lang-switch__item',l === locale && 'is-current']} href={`${l === 'ja' ? '' : `/${l}`}/guides/${slug}/`} hreflang={l === 'zh' ? 'zh-Hant' : l}>{l === 'ja' ? '日本語' : l === 'zh' ? '繁體中文' : 'English'}</a>)}</div></div></header>
+<main><section class="section section--ink"><div class="shell"><p>FUKUYAMA · GUIDE</p><h1>{p.name}</h1><p>{p.feature}</p><p><a href={maps}>{labels.map} ↗</a></p><figure><img src="/images/fukuyama-auto-clock-2012.jpg" width="2816" height="2112" alt={locale === 'ja' ? '福山自動車時計博物館の屋外展示車両（2012年）' : locale === 'zh' ? '福山自動車時計博物館的戶外展示車輛（2012年）' : 'Vehicles displayed outside Fukuyama Auto & Clock Museum in 2012'} /><figcaption>2012 · Taisyo / <a href="https://commons.wikimedia.org/wiki/File:Fukuyama_Auto_%26_Clock_Museum_20120526-3.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption></figure></div></section><section class="section"><div class="shell"><h2>{labels.about}</h2><p>{p.about}</p></div></section><section class="section section--paper-pale"><div class="shell"><h2>{locale === 'ja' ? '歩き方の一例' : locale === 'zh' ? '建議遊覽路線' : 'A suggested route'}</h2><p>{routes[slug]?.[locale === 'ja' ? 0 : locale === 'zh' ? 1 : 2]}</p></div></section><section class="section section--paper-pale" id="visit"><div class="shell"><h2>{labels.visit}</h2><dl><dt>{labels.address}</dt><dd>{p.address}</dd><dt>{labels.access}</dt><dd>{p.access}</dd><dt>{labels.hours}</dt><dd>{p.hours}</dd><dt>{labels.fee}</dt><dd>{p.fee}</dd></dl><h3>{labels.note}</h3><p>{p.tip}</p><p><a href={place.source}>{labels.official} ↗</a></p></div></section><section class="section"><div class="shell"><h2>{labels.faq}</h2><div class="faq-list"><article class="faq-item"><h3>{labels.q1}</h3><p>{p.access}</p></article><article class="faq-item"><h3>{labels.q2}</h3><p>{p.fee}</p></article><article class="faq-item"><h3>{labels.q3}</h3><p>{p.hours}</p></article></div></div></section></main><footer class="site-footer"><div class="shell"><a href={`${prefix}/`}>{labels.back}</a></div></footer></body></html>
+
+<style>
+@media (max-width: 720px) {
+  .attraction-header .site-header__inner { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+  .attraction-header .brand { max-width: 100%; }
+  .attraction-header .lang-switch { margin-left: 0; flex-shrink: 0; }
+}
+</style>

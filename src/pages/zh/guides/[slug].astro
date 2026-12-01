@@ -1,0 +1,7 @@
+---
+import AttractionPage from '../../../components/AttractionPage.astro';
+import { attractions } from '../../../data/attractions';
+export function getStaticPaths() { return attractions.map(a => ({ params: { slug: a.slug } })); }
+const { slug } = Astro.params;
+---
+<AttractionPage locale="zh" slug={slug!} />
