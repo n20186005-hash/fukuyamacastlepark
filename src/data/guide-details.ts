@@ -9,6 +9,12 @@ type GuideDetail = {
 };
 
 const details: Record<string, GuideDetail> = {
+  'fukuyama-auto-clock-museum': {
+    context: ['珍しい車両を収集し保存するだけでなく、道具が使われていた時代を伝える博物館です。車と時計の間に生活用品の展示を挟むと、移動、時間、娯楽を支えた機械を一緒に比較できます。', '館方收藏並保存古董車，也介紹各種工具的使用年代。把生活用品展插在車輛與鐘錶之間，可比較過去的機械如何服務交通、計時和娛樂。', 'The collection preserves unusual vehicles alongside the everyday technologies of their era. Look at the household objects between the cars and clocks to compare the machines people used for transport, timekeeping and entertainment.'],
+    route: [['駅北口から徒歩で館へ。クラシックカーと時計の展示を巡り、体験できる範囲は係員に確認。', '從車站北口步行至館內，參觀古董車與鐘錶；可體驗範圍請詢問工作人員。', 'Walk from the station’s north exit, explore the classic cars and clocks, and ask staff which exhibits can be experienced.'], ['車両の計器や操作部を、時計の文字盤と見比べる。', '比較車輛儀錶、操控裝置與鐘錶錶面。', 'Compare vehicle instruments and controls with the faces of the clocks.'], ['蓄音機やカメラの展示で、当時の暮らしの道具を見る。', '在留聲機與相機展區，認識昔日的日常用品。', 'Finish with the gramophones and cameras to see objects used in daily life.']],
+    question: ['展示車に乗れますか？', '可以坐進展示車嗎？', 'Can I sit in a display vehicle?'],
+    answer: ['乗車できる車両は現地の表示や係員の案内に従ってください。見学だけの場合も車体の計器や操作部に注目できます。', '可入座的車輛依現場標示及工作人員指引。只觀看也可留意儀錶與操控裝置。', 'Follow signs and staff instructions to find vehicles that visitors can sit in. You can still study the instruments and controls from outside the other cars.'],
+  },
   'fukuyama-museum-of-art': {
     context: ['城郭に隣接する公園型美術館です。城の石垣から芝生の前庭へ移ると、赤いアーチが館への目印になります。常設の所蔵品展は時期ごとに作品が入れ替わります。', '這座公園型美術館緊鄰城郭。從城牆走到草坪前庭，紅色拱門就是入館地標。館藏展會定期輪換作品。', 'Designed as a museum in a park beside the castle, the building opens onto a lawn marked by a red arch. The collection galleries rotate their displays, so the program shapes what you will see indoors.'],
     route: [['駅北口から文化ゾーンへ西進。', '從車站北口往西走進文化區。', 'Walk west from the station’s north exit into the cultural district.'], ['正面広場で赤いアーチと館の位置を確認。', '在前庭找紅色拱門與館舍的位置。', 'Use the forecourt to see the red arch in relation to the building.'], ['所蔵品展を見たあと、県立歴史博物館へ。', '看完館藏展後，前往縣立歷史博物館。', 'See the collection galleries, then continue to the prefectural history museum.']],
@@ -127,7 +133,7 @@ const details: Record<string, GuideDetail> = {
 
 export function guideDetail(slug: string, locale: Locale) {
   const detail = details[slug];
-  if (!detail) return undefined;
+  if (!detail) throw new Error(`Missing visitor guide details for ${slug}`);
   const index = locale === 'ja' ? 0 : locale === 'zh' ? 1 : 2;
   return {
     context: detail.context[index],

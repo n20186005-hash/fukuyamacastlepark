@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import { attractions } from '../data/attractions';
 import type { Locale } from '../i18n';
-import { routes } from '../data/routes';
 import { guideDetail } from '../data/guide-details';
+import { visitPlanning } from '../data/visit-planning';
 import { localizedPath, localeMeta, locales } from '../i18n';
 import { site } from '../data/site';
 const { locale, slug } = Astro.props as { locale: Locale; slug: string };
@@ -13,6 +13,7 @@ const home = localizedPath('/', locale);
 const path = `/guides/${slug}/`;
 const url = site.domain + localizedPath(path, locale);
 const detail = guideDetail(slug, locale);
+const plan = visitPlanning(slug, locale);
 const photo = place.photo;
 const isMuseum = slug === 'fukuyama-auto-clock-museum';
 const relatedGroups = [
@@ -29,14 +30,19 @@ const relatedSlugs = new Set(relatedGroups.filter(group => group.includes(slug))
 relatedSlugs.delete(slug);
 const related = attractions.filter(item => relatedSlugs.has(item.slug));
 const extra = {
-  ja: { source: '写真の出典', reviews: '訪問者の口コミ', count: '69件', date: '2026年12月7日参照', reviewSource: 'Yahoo!マップ', summary: 'クラシックカーや時計に加え、昭和の生活用品も楽しめるという声があります。展示車の座席を体験したという投稿もあります。', route: '歩き方の一例', mapQuestion: '場所はどこですか？', tipQuestion: '見学時はどこに注目しますか？' },
-  zh: { source: '照片來源', reviews: '遊客評價', count: '69 則', date: '2026 年 12 月 7 日查閱', reviewSource: 'Yahoo! 地圖', summary: '遊客提到古董車、鐘錶和昭和年代的日常用品都有看頭，也有人分享了坐進展出車輛的體驗。', route: '建議遊覽路線', mapQuestion: '景點位於哪裡？', tipQuestion: '參觀時可以留意什麼？' },
-  en: { source: 'Photo source', reviews: 'Visitor reviews', count: '69 ratings', date: 'accessed December 7, 2026', reviewSource: 'Yahoo! Maps Japan', summary: 'Visitors mention clocks and everyday Shōwa-era objects alongside the classic cars. Some describe sitting in a display vehicle.', route: 'A suggested route', mapQuestion: 'Where is it?', tipQuestion: 'What should I look out for?' },
+  ja: { source: '写真の出典', reviews: '訪問者の口コミ', count: '69件', date: '2026年12月7日参照', reviewSource: 'Yahoo!マップ', summary: 'クラシックカーや時計に加え、昭和の生活用品も楽しめるという声があります。展示車の座席を体験したという投稿もあります。', route: '歩き方の一例', mapQuestion: '場所はどこですか？' },
+  zh: { source: '照片來源', reviews: '遊客評價', count: '69 則', date: '2026 年 12 月 7 日查閱', reviewSource: 'Yahoo! 地圖', summary: '遊客提到古董車、鐘錶和昭和年代的日常用品都有看頭，也有人分享了坐進展出車輛的體驗。', route: '建議遊覽路線', mapQuestion: '景點位於哪裡？' },
+  en: { source: 'Photo source', reviews: 'Visitor reviews', count: '69 ratings', date: 'accessed December 7, 2026', reviewSource: 'Yahoo! Maps Japan', summary: 'Visitors mention clocks and everyday Shōwa-era objects alongside the classic cars. Some describe sitting in a display vehicle.', route: 'A suggested route', mapQuestion: 'Where is it?' },
 }[locale];
 const headings = {
-  ja: { about: `${p.name}について`, operator: '管理・運営と見学窓口', basics: '基本情報', context: '歴史と現地で見るポイント', map: `${p.name}をGoogle マップで開く`, mapSection: '所在地と地図', advice: '訪問前に・撮影のポイント' },
-  zh: { about: `關於${p.name}`, operator: '管理、營運與參觀聯絡', basics: '基本資訊', context: '歷史與現地觀察重點', map: `在 Google 地圖查看${p.name}`, mapSection: '地址與地圖', advice: '遊覽建議與拍攝位置' },
-  en: { about: `About ${p.name}`, operator: 'Management and visitor enquiries', basics: 'Essential information', context: 'History and things to look for', map: `Open ${p.name} in Google Maps`, mapSection: 'Address and map', advice: 'Visit and photography tips' },
+  ja: { about: `${p.name}について`, operator: '管理・運営と見学窓口', basics: '基本情報', context: '歴史と現地で見るポイント', map: `${p.name}をGoogle マップで開く`, mapSection: '所在地と地図' },
+  zh: { about: `關於${p.name}`, operator: '管理、營運與參觀聯絡', basics: '基本資訊', context: '歷史與現地觀察重點', map: `在 Google 地圖查看${p.name}`, mapSection: '地址與地圖' },
+  en: { about: `About ${p.name}`, operator: 'Management and visitor enquiries', basics: 'Essential information', context: 'History and things to look for', map: `Open ${p.name} in Google Maps`, mapSection: 'Address and map' },
+}[locale];
+const trip = {
+  ja: { explore: '見学のはじめに', advice: '見学の組み立て方', highlights: '現地で見るポイント', type: '施設の種類', history: '歴史と文化', architecture: '建築・景観と楽しみ方', notice: '訪問前の注意と持ち物', photo: '撮影場所と構図', stay: '宿泊の拠点', next: '次にどこへ足を延ばせますか？', photoQuestion: 'どこから撮ると景色が伝わりますか？', stayQuestion: '宿泊するならどこが便利ですか？' },
+  zh: { explore: '探索與遊覽建議', advice: '怎麼安排參觀', highlights: '現場看點', type: '景點類型', history: '歷史與文化', architecture: '建築、景觀與參觀體驗', notice: '遊覽須知', photo: '拍照位置與構圖', stay: '住宿建議', next: '參觀後可以順遊哪裡？', photoQuestion: '照片從哪個位置拍較好？', stayQuestion: '住在哪一帶較方便？' },
+  en: { explore: 'Planning your visit', advice: 'How to plan your time', highlights: 'What to look for', type: 'Attraction type', history: 'History and cultural context', architecture: 'Architecture, landscape and experience', notice: 'Before you go', photo: 'Photo spots and framing', stay: 'Where to stay', next: 'Where can I go next?', photoQuestion: 'Where is a good place to take photos?', stayQuestion: 'Where should I base myself?' },
 }[locale];
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}`;
 const jsonLd = {
@@ -89,8 +95,9 @@ const labels = {
       <section class="section section--ink">
         <div class="shell">
           <h1>{p.name}</h1>
-          <p>{p.feature}</p>
-          <p>{p.hours}{isMuseum && <a href="#reviews"> · 4.35 / 5 ({extra.count})</a>}</p>
+          <p>{plan.type}</p>
+          <p>{p.hours}</p>
+          <p><a href="#reviews">{isMuseum ? `4.35 / 5 (${extra.count})` : extra.reviews}</a></p>
           <p><a class="guide-map" href={maps}>{headings.map} ↗</a></p>
           {photo && (
             <figure>
@@ -116,40 +123,65 @@ const labels = {
         </div>
       </section>
 
-      <section class="section section--paper-pale" id="visit">
+      <section class="section section--paper-pale" id="explore">
+        <div class="shell">
+          <h2>{trip.explore}</h2>
+          <h3>{trip.advice}</h3>
+          <p>{plan.advice}</p>
+          <h3>{trip.highlights}</h3>
+          <p>{p.feature}</p>
+        </div>
+      </section>
+
+      <section class="section" id="visit">
         <div class="shell">
           <h2>{headings.basics}</h2>
           <dl class="guide-facts">
+            <dt>{trip.type}</dt><dd>{plan.type}</dd>
             <dt>{labels.address}</dt><dd>{p.address}</dd>
-            <dt>{labels.hours}</dt><dd>{p.hours}</dd>
-            <dt>{labels.fee}</dt><dd>{p.fee}</dd>
-            <dt>{labels.access}</dt><dd>{p.access}</dd>
+            {place.operator && <><dt>{headings.operator}</dt><dd>{place.operator[locale]}</dd></>}
           </dl>
-          <h3>{headings.advice}</h3>
-          <p>{p.tip}</p>
+          <div class="guide-visit-grid">
+            <div id="hours"><h3>{labels.hours}</h3><p>{p.hours}</p></div>
+            <div id="fees"><h3>{labels.fee}</h3><p>{p.fee}</p></div>
+            <div id="transport"><h3>{labels.access}</h3><p>{p.access}</p></div>
+          </div>
           {place.links?.map(link => <p><a href={link.url}>{link.label[locale]} ↗</a></p>)}
         </div>
       </section>
 
-      {detail && (
-        <section class="section">
+      <section class="section">
           <div class="shell">
             <h2>{headings.context}</h2>
+            <h3>{trip.history}</h3>
             <p>{detail.context}</p>
+            <h3>{trip.architecture}</h3>
+            <p>{detail.route[1]}</p>
           </div>
-        </section>
-      )}
+      </section>
 
       <section class="section section--paper-pale">
         <div class="shell">
           <h2>{extra.route}</h2>
           <ol class="attraction-route">
-            {detail ? detail.route.map(step => <li>{step}</li>) : <li>{routes[slug][locale === 'ja' ? 0 : locale === 'zh' ? 1 : 2]}</li>}
+            {detail.route.map(step => <li>{step}</li>)}
           </ol>
         </div>
       </section>
 
-      <section class="section" id="reviews">
+      <section class="section" id="visit-notes">
+        <div class="shell"><h2>{trip.notice}</h2><p>{p.tip}</p></div>
+      </section>
+
+      <section class="section section--paper-pale" id="photo-spots">
+        <div class="shell"><h2>{trip.photo}</h2><p>{plan.photo}</p></div>
+      </section>
+
+      <section class="section" id="stay">
+        <div class="shell"><h2>{trip.stay}</h2><p>{plan.stay}</p></div>
+      </section>
+
+      <section class="section section--paper-pale" id="reviews">
         <div class="shell">
           <h2>{extra.reviews}</h2>
           {isMuseum && (
@@ -169,9 +201,11 @@ const labels = {
             <article class="faq-item"><h3>{labels.q1}</h3><p>{p.access}</p></article>
             <article class="faq-item"><h3>{labels.q2}</h3><p>{p.fee}</p></article>
             <article class="faq-item"><h3>{labels.q3}</h3><p>{p.hours}</p></article>
-            {detail && <article class="faq-item"><h3>{detail.question}</h3><p>{detail.answer}</p></article>}
+            <article class="faq-item"><h3>{detail.question}</h3><p>{detail.answer}</p></article>
             <article class="faq-item"><h3>{extra.mapQuestion}</h3><p>{p.address} · <a href={maps}>{headings.map}</a></p></article>
-            <article class="faq-item"><h3>{extra.tipQuestion}</h3><p>{detail ? detail.route[1] : p.tip}</p></article>
+            <article class="faq-item"><h3>{trip.photoQuestion}</h3><p>{plan.photo}</p></article>
+            <article class="faq-item"><h3>{trip.stayQuestion}</h3><p>{plan.stay}</p></article>
+            <article class="faq-item"><h3>{trip.next}</h3><ul>{related.slice(0, 2).map(item => <li><a href={localizedPath(`/guides/${item.slug}/`, locale)}>{item[locale].name}</a></li>)}</ul></article>
           </div>
         </div>
       </section>
@@ -180,6 +214,7 @@ const labels = {
         <div class="shell">
           <h2>{headings.mapSection}</h2>
           <p>{p.address}</p>
+          <p>{p.access}</p>
           <p><a class="guide-map" href={maps}>{headings.map} ↗</a></p>
           {related.length > 0 && (
             <>
@@ -203,6 +238,8 @@ figure img { width: 100%; height: auto; max-height: min(48svh, 34rem); object-fi
 .guide-management { border-inline-start: 3px solid currentColor; padding: 0.6rem 1rem; margin-block: 0.8rem; }
 .guide-facts { display: grid; grid-template-columns: fit-content(10rem) minmax(0, 1fr); gap: 0.5rem 1rem; margin-block: 1.2rem; }
 .guide-facts dt { font-weight: 700; }
+.guide-visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.2rem; margin-block: 1.5rem; }
+.guide-visit-grid h3 { margin-block-end: 0.35rem; }
 .guide-map { text-decoration: underline; text-underline-offset: 0.2em; }
 figcaption { font-size: 0.875rem; }
 
