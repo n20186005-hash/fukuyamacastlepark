@@ -1,26 +1,248 @@
 ---
 import '../styles/global.css';
-import { attractions, attractionGroups } from '../data/attractions';
+import { attractions } from '../data/attractions';
 import type { Locale } from '../i18n';
-import { routes } from '../data/routes';
+import { guideDetail } from '../data/guide-details';
+import { visitPlanning } from '../data/visit-planning';
+import { localizedPath, localeMeta, locales } from '../i18n';
+import { site } from '../data/site';
 const { locale, slug } = Astro.props as { locale: Locale; slug: string };
 const place = attractions.find((item) => item.slug === slug)!;
 const p = place[locale];
-const prefix = locale === 'ja' ? '' : `/${locale}`;
-const url = `https://fukuyamacastlepark.com${prefix}/guides/${slug}/`;
-const group = attractionGroups.find(g => g.slugs.includes(slug))!;
+const home = localizedPath('/', locale);
+const path = `/guides/${slug}/`;
+const url = site.domain + localizedPath(path, locale);
+const detail = guideDetail(slug, locale);
+const plan = visitPlanning(slug, locale);
+const photo = place.photo;
+const isMuseum = slug === 'fukuyama-auto-clock-museum';
+const relatedGroups = [
+  ['fukuyama-auto-clock-museum', 'fukuyama-museum-of-art', 'kusado-sengen-museum', 'fukuyama-rose-park'],
+  ['myooin-temple', 'kusado-inari-shrine', 'kusado-sengen-museum'],
+  ['tomonoura-joyato', 'fukuzenji-taichoro', 'tomonoura-history-folklore-museum', 'sensuijima-island'],
+  ['abuto-kannon', 'shinshoji-zen-museum'],
+  ['ota-family-residence', 'tomonoura-joyato', 'tomonoura-history-folklore-museum'],
+  ['nunakuma-shrine', 'bingo-ankokuji-temple', 'tomonoura-history-folklore-museum'],
+  ['kannabe-honjin', 'renjuku-kan-chazan-residence'],
+  ['susanoo-shrine', 'bingo-kibitsu-shrine', 'shinichi-history-folklore-museum'],
+];
+const relatedSlugs = new Set(relatedGroups.filter(group => group.includes(slug)).flat());
+relatedSlugs.delete(slug);
+const related = attractions.filter(item => relatedSlugs.has(item.slug));
+const extra = {
+  ja: { source: '写真の出典', reviews: '訪問者の口コミ', count: '69件', date: '2026年12月7日参照', reviewSource: 'Yahoo!マップ', summary: 'クラシックカーや時計に加え、昭和の生活用品も楽しめるという声があります。展示車の座席を体験したという投稿もあります。', route: '歩き方の一例', mapQuestion: '場所はどこですか？' },
+  zh: { source: '照片來源', reviews: '遊客評價', count: '69 則', date: '2026 年 12 月 7 日查閱', reviewSource: 'Yahoo! 地圖', summary: '遊客提到古董車、鐘錶和昭和年代的日常用品都有看頭，也有人分享了坐進展出車輛的體驗。', route: '建議遊覽路線', mapQuestion: '景點位於哪裡？' },
+  en: { source: 'Photo source', reviews: 'Visitor reviews', count: '69 ratings', date: 'accessed December 7, 2026', reviewSource: 'Yahoo! Maps Japan', summary: 'Visitors mention clocks and everyday Shōwa-era objects alongside the classic cars. Some describe sitting in a display vehicle.', route: 'A suggested route', mapQuestion: 'Where is it?' },
+}[locale];
+const headings = {
+  ja: { about: `${p.name}について`, operator: '管理・運営と見学窓口', basics: '基本情報', context: '歴史と現地で見るポイント', map: `${p.name}をGoogle マップで開く`, mapSection: '所在地と地図' },
+  zh: { about: `關於${p.name}`, operator: '管理、營運與參觀聯絡', basics: '基本資訊', context: '歷史與現地觀察重點', map: `在 Google 地圖查看${p.name}`, mapSection: '地址與地圖' },
+  en: { about: `About ${p.name}`, operator: 'Management and visitor enquiries', basics: 'Essential information', context: 'History and things to look for', map: `Open ${p.name} in Google Maps`, mapSection: 'Address and map' },
+}[locale];
+const trip = {
+  ja: { explore: '見学のはじめに', advice: '見学の組み立て方', highlights: '現地で見るポイント', type: '施設の種類', history: '歴史と文化', architecture: '建築・景観と楽しみ方', notice: '訪問前の注意と持ち物', photo: '撮影場所と構図', stay: '宿泊の拠点', next: '次にどこへ足を延ばせますか？', photoQuestion: 'どこから撮ると景色が伝わりますか？', stayQuestion: '宿泊するならどこが便利ですか？' },
+  zh: { explore: '探索與遊覽建議', advice: '怎麼安排參觀', highlights: '現場看點', type: '景點類型', history: '歷史與文化', architecture: '建築、景觀與參觀體驗', notice: '遊覽須知', photo: '拍照位置與構圖', stay: '住宿建議', next: '參觀後可以順遊哪裡？', photoQuestion: '照片從哪個位置拍較好？', stayQuestion: '住在哪一帶較方便？' },
+  en: { explore: 'Planning your visit', advice: 'How to plan your time', highlights: 'What to look for', type: 'Attraction type', history: 'History and cultural context', architecture: 'Architecture, landscape and experience', notice: 'Before you go', photo: 'Photo spots and framing', stay: 'Where to stay', next: 'Where can I go next?', photoQuestion: 'Where is a good place to take photos?', stayQuestion: 'Where should I base myself?' },
+}[locale];
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: p.name,
+  description: p.about,
+  url,
+  inLanguage: locale === 'zh' ? 'zh-Hant' : locale,
+  address: p.address,
+  hasMap: maps,
+  image: new URL(photo?.src ?? '/images/fukuyama-auto-clock-2012.jpg', url).href,
+};
 const labels = {
- ja:{home:'福山城公園',near:'周辺を探索',about:'この施設について',visit:'訪問案内',address:'所在地',access:'交通',hours:'開館と休館',fee:'料金',feature:'見どころ',note:'訪問前に',map:'地図・口コミを開く',official:'公式情報を確認',faq:'よくある質問',q1:'福山駅からどう行きますか？',q2:'入館料はいくらですか？',q3:'休館日はありますか？',image:'現地写真は準備中です。',back:'福山城公園へ戻る'},
- zh:{home:'福山城公園',near:'探索周邊',about:'關於此設施',visit:'參觀資訊',address:'地址',access:'交通',hours:'開館與休館',fee:'費用',feature:'看點',note:'出發前',map:'開啟地圖與評論',official:'查看官方資訊',faq:'常見問題',q1:'如何從福山站前往？',q2:'入館費多少？',q3:'何時休館？',image:'現場照片準備中。',back:'返回福山城公園'},
- en:{home:'Fukuyama Castle Park',near:'Explore nearby',about:'About this venue',visit:'Plan your visit',address:'Address',access:'Getting there',hours:'Hours and closures',fee:'Admission',feature:'Highlights',note:'Before you go',map:'Open map and reviews',official:'Official visitor information',faq:'Frequently asked questions',q1:'How do I get there from Fukuyama Station?',q2:'How much is admission?',q3:'When is it closed?',image:'A photograph of this place is being prepared.',back:'Back to Fukuyama Castle Park'}
+ ja:{home:'福山城公園',near:'周辺を探索',visit:'訪問案内',address:'所在地',access:'交通',hours:'開館と休館',fee:'料金',map:'地図・口コミを開く',official:'公式情報を確認',faq:'よくある質問',q1:'福山駅からどう行きますか？',q2:'見学や利用に料金はかかりますか？',q3:'いつ見学できますか？',back:'福山城公園へ戻る'},
+ zh:{home:'福山城公園',near:'探索周邊',visit:'參觀資訊',address:'地址',access:'交通',hours:'開館與休館',fee:'費用',map:'開啟地圖與評論',official:'查看官方資訊',faq:'常見問題',q1:'如何從福山站前往？',q2:'參觀或使用設施需要付費嗎？',q3:'什麼時候可以參觀？',back:'返回福山城公園'},
+ en:{home:'Fukuyama Castle Park',near:'Explore nearby',visit:'Plan your visit',address:'Address',access:'Getting there',hours:'Hours and closures',fee:'Admission',map:'Open map and reviews',official:'Official visitor information',faq:'Frequently asked questions',q1:'How do I get there from Fukuyama Station?',q2:'What does it cost to visit?',q3:'When can I visit?',back:'Back to Fukuyama Castle Park'}
 }[locale];
 ---
-<!doctype html><html lang={locale === 'zh' ? 'zh-Hant' : locale}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{p.name} | {labels.home}</title><meta name="description" content={p.about}/><link rel="canonical" href={url}/>{(['ja','zh','en'] as const).map(l => <link rel="alternate" hreflang={l === 'zh' ? 'zh-Hant' : l} href={`https://fukuyamacastlepark.com${l === 'ja' ? '' : `/${l}`}/guides/${slug}/`}/>)}<link rel="alternate" hreflang="x-default" href={`https://fukuyamacastlepark.com/guides/${slug}/`}/></head>
-<body><header class="site-header attraction-header"><div class="shell site-header__inner"><a class="brand" href={`${prefix}/`}><span class="brand__mon">福</span><span>{labels.home}</span></a><nav class="site-nav"><a href="#visit">{labels.visit}</a></nav><div class="lang-switch">{(['ja','zh','en'] as const).map(l => <a class:list={['lang-switch__item',l === locale && 'is-current']} href={`${l === 'ja' ? '' : `/${l}`}/guides/${slug}/`} hreflang={l === 'zh' ? 'zh-Hant' : l}>{l === 'ja' ? '日本語' : l === 'zh' ? '繁體中文' : 'English'}</a>)}</div></div></header>
-<main><section class="section section--ink"><div class="shell"><p>FUKUYAMA · GUIDE</p><h1>{p.name}</h1><p>{p.feature}</p><p><a href={maps}>{labels.map} ↗</a></p><figure><img src="/images/fukuyama-auto-clock-2012.jpg" width="2816" height="2112" alt={locale === 'ja' ? '福山自動車時計博物館の屋外展示車両（2012年）' : locale === 'zh' ? '福山自動車時計博物館的戶外展示車輛（2012年）' : 'Vehicles displayed outside Fukuyama Auto & Clock Museum in 2012'} /><figcaption>2012 · Taisyo / <a href="https://commons.wikimedia.org/wiki/File:Fukuyama_Auto_%26_Clock_Museum_20120526-3.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption></figure></div></section><section class="section"><div class="shell"><h2>{labels.about}</h2><p>{p.about}</p></div></section><section class="section section--paper-pale"><div class="shell"><h2>{locale === 'ja' ? '歩き方の一例' : locale === 'zh' ? '建議遊覽路線' : 'A suggested route'}</h2><p>{routes[slug]?.[locale === 'ja' ? 0 : locale === 'zh' ? 1 : 2]}</p></div></section><section class="section section--paper-pale" id="visit"><div class="shell"><h2>{labels.visit}</h2><dl><dt>{labels.address}</dt><dd>{p.address}</dd><dt>{labels.access}</dt><dd>{p.access}</dd><dt>{labels.hours}</dt><dd>{p.hours}</dd><dt>{labels.fee}</dt><dd>{p.fee}</dd></dl><h3>{labels.note}</h3><p>{p.tip}</p><p><a href={place.source}>{labels.official} ↗</a></p></div></section><section class="section"><div class="shell"><h2>{labels.faq}</h2><div class="faq-list"><article class="faq-item"><h3>{labels.q1}</h3><p>{p.access}</p></article><article class="faq-item"><h3>{labels.q2}</h3><p>{p.fee}</p></article><article class="faq-item"><h3>{labels.q3}</h3><p>{p.hours}</p></article></div></div></section></main><footer class="site-footer"><div class="shell"><a href={`${prefix}/`}>{labels.back}</a></div></footer></body></html>
+<!doctype html>
+<html lang={localeMeta[locale].htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{p.name} | {labels.home}</title>
+    <meta name="description" content={p.about} />
+    <link rel="canonical" href={url} />
+    {locales.map(l => (
+      <link rel="alternate" hreflang={localeMeta[l].htmlLang} href={site.domain + localizedPath(path, l)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={site.domain + path} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <header class="site-header attraction-header">
+      <div class="shell site-header__inner">
+        <a class="brand" href={home}><span class="brand__mon">福</span><span>{labels.home}</span></a>
+        <nav class="site-nav"><a href="#visit">{labels.visit}</a></nav>
+        <div class="lang-switch">
+          {locales.map(l => (
+            <a class:list={['lang-switch__item', l === locale && 'is-current']} href={localizedPath(path, l)} hreflang={localeMeta[l].htmlLang}>
+              {l === 'ja' ? '日本語' : l === 'zh' ? '繁體中文' : 'English'}
+            </a>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--ink">
+        <div class="shell">
+          <h1>{p.name}</h1>
+          <p>{plan.type}</p>
+          <p>{p.hours}</p>
+          <p><a href="#reviews">{isMuseum ? `4.35 / 5 (${extra.count})` : extra.reviews}</a></p>
+          <p><a class="guide-map" href={maps}>{headings.map} ↗</a></p>
+          {photo && (
+            <figure>
+              <img src={photo.src} width={photo.width} height={photo.height} alt={p.name} />
+              <figcaption><a href={photo.source}>{extra.source}</a></figcaption>
+            </figure>
+          )}
+          {isMuseum && (
+            <figure>
+              <img src="/images/fukuyama-auto-clock-2012.jpg" width="2816" height="2112" alt={locale === 'ja' ? '福山自動車時計博物館の屋外展示車両（2012年）' : locale === 'zh' ? '福山自動車時計博物館的戶外展示車輛（2012年）' : 'Vehicles displayed outside Fukuyama Auto & Clock Museum in 2012'} />
+              <figcaption>2012 · Taisyo / <a href="https://commons.wikimedia.org/wiki/File:Fukuyama_Auto_%26_Clock_Museum_20120526-3.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="shell">
+          <h2 id="about-title">{headings.about}</h2>
+          {place.operator && <p class="guide-management"><strong>{headings.operator}</strong><br />{place.operator[locale]}</p>}
+          <p>{p.about}</p>
+          <p><a href={place.source}>{labels.official} ↗</a></p>
+        </div>
+      </section>
+
+      <section class="section section--paper-pale" id="explore">
+        <div class="shell">
+          <h2>{trip.explore}</h2>
+          <h3>{trip.advice}</h3>
+          <p>{plan.advice}</p>
+          <h3>{trip.highlights}</h3>
+          <p>{p.feature}</p>
+        </div>
+      </section>
+
+      <section class="section" id="visit">
+        <div class="shell">
+          <h2>{headings.basics}</h2>
+          <dl class="guide-facts">
+            <dt>{trip.type}</dt><dd>{plan.type}</dd>
+            <dt>{labels.address}</dt><dd>{p.address}</dd>
+            {place.operator && <><dt>{headings.operator}</dt><dd>{place.operator[locale]}</dd></>}
+          </dl>
+          <div class="guide-visit-grid">
+            <div id="hours"><h3>{labels.hours}</h3><p>{p.hours}</p></div>
+            <div id="fees"><h3>{labels.fee}</h3><p>{p.fee}</p></div>
+            <div id="transport"><h3>{labels.access}</h3><p>{p.access}</p></div>
+          </div>
+          {place.links?.map(link => <p><a href={link.url}>{link.label[locale]} ↗</a></p>)}
+        </div>
+      </section>
+
+      <section class="section">
+          <div class="shell">
+            <h2>{headings.context}</h2>
+            <h3>{trip.history}</h3>
+            <p>{detail.context}</p>
+            <h3>{trip.architecture}</h3>
+            <p>{detail.route[1]}</p>
+          </div>
+      </section>
+
+      <section class="section section--paper-pale">
+        <div class="shell">
+          <h2>{extra.route}</h2>
+          <ol class="attraction-route">
+            {detail.route.map(step => <li>{step}</li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="visit-notes">
+        <div class="shell"><h2>{trip.notice}</h2><p>{p.tip}</p></div>
+      </section>
+
+      <section class="section section--paper-pale" id="photo-spots">
+        <div class="shell"><h2>{trip.photo}</h2><p>{plan.photo}</p></div>
+      </section>
+
+      <section class="section" id="stay">
+        <div class="shell"><h2>{trip.stay}</h2><p>{plan.stay}</p></div>
+      </section>
+
+      <section class="section section--paper-pale" id="reviews">
+        <div class="shell">
+          <h2>{extra.reviews}</h2>
+          {isMuseum && (
+            <>
+              <p><strong>4.35 / 5</strong> · {extra.count} · <a href="https://map.yahoo.co.jp/v3/place/wB6RE2PqLcw/review">{extra.reviewSource}</a> · {extra.date}</p>
+              <p>{extra.summary}</p>
+            </>
+          )}
+          <p><a href={maps}>{labels.map} ↗</a></p>
+        </div>
+      </section>
+
+      <section class="section section--paper-pale">
+        <div class="shell">
+          <h2>{labels.faq}</h2>
+          <div class="faq-list">
+            <article class="faq-item"><h3>{labels.q1}</h3><p>{p.access}</p></article>
+            <article class="faq-item"><h3>{labels.q2}</h3><p>{p.fee}</p></article>
+            <article class="faq-item"><h3>{labels.q3}</h3><p>{p.hours}</p></article>
+            <article class="faq-item"><h3>{detail.question}</h3><p>{detail.answer}</p></article>
+            <article class="faq-item"><h3>{extra.mapQuestion}</h3><p>{p.address} · <a href={maps}>{headings.map}</a></p></article>
+            <article class="faq-item"><h3>{trip.photoQuestion}</h3><p>{plan.photo}</p></article>
+            <article class="faq-item"><h3>{trip.stayQuestion}</h3><p>{plan.stay}</p></article>
+            <article class="faq-item"><h3>{trip.next}</h3><ul>{related.slice(0, 2).map(item => <li><a href={localizedPath(`/guides/${item.slug}/`, locale)}>{item[locale].name}</a></li>)}</ul></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="location">
+        <div class="shell">
+          <h2>{headings.mapSection}</h2>
+          <p>{p.address}</p>
+          <p>{p.access}</p>
+          <p><a class="guide-map" href={maps}>{headings.map} ↗</a></p>
+          {related.length > 0 && (
+            <>
+              <h3>{labels.near}</h3>
+              <ul>{related.map(item => <li><a href={localizedPath(`/guides/${item.slug}/`, locale)}>{item[locale].name} →</a></li>)}</ul>
+            </>
+          )}
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="shell"><a href={home}>{labels.back}</a></div></footer>
+  </body>
+</html>
 
 <style>
+.attraction-route { list-style: decimal; padding-inline-start: 1.5rem; }
+.attraction-route li + li { margin-top: 0.5rem; }
+figure { margin-block: 1.5rem 0; max-width: 60rem; }
+figure img { width: 100%; height: auto; max-height: min(48svh, 34rem); object-fit: contain; object-position: left; }
+.guide-management { border-inline-start: 3px solid currentColor; padding: 0.6rem 1rem; margin-block: 0.8rem; }
+.guide-facts { display: grid; grid-template-columns: fit-content(10rem) minmax(0, 1fr); gap: 0.5rem 1rem; margin-block: 1.2rem; }
+.guide-facts dt { font-weight: 700; }
+.guide-visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.2rem; margin-block: 1.5rem; }
+.guide-visit-grid h3 { margin-block-end: 0.35rem; }
+.guide-map { text-decoration: underline; text-underline-offset: 0.2em; }
+figcaption { font-size: 0.875rem; }
+
 @media (max-width: 720px) {
   .attraction-header .site-header__inner { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
   .attraction-header .brand { max-width: 100%; }
