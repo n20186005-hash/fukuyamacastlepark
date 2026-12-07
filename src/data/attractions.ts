@@ -3,7 +3,7 @@ import { nearby, type Attraction } from './nearby';
 export const attractions: Attraction[] = [
   {
     "slug": "fukuyama-auto-clock-museum",
-    "map": "福山自動車時計博物館 福山市",
+    "map": "福山自動車時計博物館 福山市北吉津町3-1-22",
     "source": "https://www.facm.net/",
     "operator": { "ja": "能宗文化財団", "zh": "能宗文化財團", "en": "Noso Cultural Foundation" },
     "ja": {
