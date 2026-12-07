@@ -13,7 +13,9 @@ const isMuseum = slug === 'fukuyama-auto-clock-museum';
 const relatedGroups = [
   ['fukuyama-auto-clock-museum', 'fukuyama-museum-of-art', 'kusado-sengen-museum', 'fukuyama-rose-park'],
   ['myooin-temple', 'kusado-inari-shrine', 'kusado-sengen-museum'],
-  ['tomonoura-joyato', 'fukuzenji-taichoro', 'abuto-kannon'],
+  ['tomonoura-joyato', 'fukuzenji-taichoro', 'tomonoura-history-folklore-museum', 'sensuijima-island'],
+  ['abuto-kannon', 'shinshoji-zen-museum'],
+  ['kannabe-honjin', 'bingo-kibitsu-shrine'],
 ];
 const relatedSlugs = new Set(relatedGroups.filter(group => group.includes(slug)).flat());
 relatedSlugs.delete(slug);
@@ -47,7 +49,7 @@ const labels = {
 {isMuseum && <figure><img src="/images/fukuyama-auto-clock-2012.jpg" width="2816" height="2112" alt={locale === 'ja' ? '福山自動車時計博物館の屋外展示車両（2012年）' : locale === 'zh' ? '福山自動車時計博物館的戶外展示車輛（2012年）' : 'Vehicles displayed outside Fukuyama Auto & Clock Museum in 2012'} /><figcaption>2012 · Taisyo / <a href="https://commons.wikimedia.org/wiki/File:Fukuyama_Auto_%26_Clock_Museum_20120526-3.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption></figure>}</div></section><section class="section"><div class="shell"><h2>{labels.about}</h2><p>{p.about}</p>{place.operator && <p><strong>{extra.operator}</strong>　{place.operator[locale]}</p>}</div></section><section class="section section--paper-pale"><div class="shell"><h2>{extra.route}</h2>
 <ol class="attraction-route">
   {isMuseum ? <li>{routes[slug][locale === 'ja' ? 0 : locale === 'zh' ? 1 : 2]}</li> : [p.access, p.feature, p.tip].map(step => <li>{step}</li>)}
-</ol></div></section><section class="section section--paper-pale" id="visit"><div class="shell"><h2>{labels.visit}</h2><dl><dt>{labels.address}</dt><dd>{p.address}</dd><dt>{labels.access}</dt><dd>{p.access}</dd><dt>{labels.hours}</dt><dd>{p.hours}</dd><dt>{labels.fee}</dt><dd>{p.fee}</dd></dl><h3>{extra.photo}</h3><p>{p.tip}</p><p><a href={place.source}>{labels.official} ↗</a></p></div></section><section class="section" id="reviews"><div class="shell">
+</ol></div></section><section class="section section--paper-pale" id="visit"><div class="shell"><h2>{labels.visit}</h2><dl><dt>{labels.address}</dt><dd>{p.address}</dd><dt>{labels.access}</dt><dd>{p.access}</dd><dt>{labels.hours}</dt><dd>{p.hours}</dd><dt>{labels.fee}</dt><dd>{p.fee}</dd></dl><h3>{extra.photo}</h3><p>{p.tip}</p><p><a href={place.source}>{labels.official} ↗</a></p>{place.links?.map(link => <p><a href={link.url}>{link.label[locale]} ↗</a></p>)}</div></section><section class="section" id="reviews"><div class="shell">
 <h2>{extra.reviews}</h2>
 {isMuseum && <><p><strong>4.35 / 5</strong> · {extra.count} · <a href="https://map.yahoo.co.jp/v3/place/wB6RE2PqLcw/review">{extra.reviewSource}</a> · {extra.date}</p><p>{extra.summary}</p></>}
 <p><a href={maps}>{labels.map} ↗</a></p>

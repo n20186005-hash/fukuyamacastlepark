@@ -17,6 +17,7 @@ export interface Attraction extends Record<Locale, VisitorCopy> {
   source: string;
   photo?: { src: string; source: string; width: number; height: number };
   operator?: Record<Locale, string>;
+  links?: { url: string; label: Record<Locale, string> }[];
 }
 
 type NearbyEntry = {
@@ -32,6 +33,7 @@ type NearbyEntry = {
   hours: Translated;
   fee: Translated;
   tip: Translated;
+  links?: { url: string; label: Translated }[];
 };
 
 const entries: NearbyEntry[] = [
@@ -147,6 +149,80 @@ const entries: NearbyEntry[] = [
     fee: ['中学生以上300円、小学生100円、未就学児無料。', '國中生以上 300 日圓，小學生 100 日圓，學齡前兒童免費。', '¥300 from junior high-school age, ¥100 for elementary students and free for preschool children.'],
     tip: ['岩と堂を一緒に撮るなら下の参道から。階段では足元を見て、風の強い日は岬の縁に近づかずに見学しましょう。', '想同時拍下岩壁和觀音堂，可從下方參道取景。走階梯時留意腳下，強風時與崖邊保持距離。', 'Photograph the cliff and hall together from the lower approach. Watch your footing on the steps and give the edge a wide berth on windy days.'],
   },
+  {
+    slug: 'tomonoura-history-folklore-museum',
+    source: 'https://tomo-rekimin.org/site/access/',
+    photo: ['https://www.shiomachi-hotel.com/english/sightseeing/spot/post-4.html', 1120, 747],
+    names: ['鞆の浦歴史民俗資料館', '鞆之浦歷史民俗資料館', 'Tomonoura Museum of History and Folklore'],
+    address: ['福山市鞆町後地7536-1', '福山市鞆町後地7536-1', '7536-1 Ushiroji, Tomocho, Fukuyama'],
+    operator: ['福山市', '福山市', 'Fukuyama City'],
+    about: ['鞆城跡の高台にある市立資料館です。港が潮待ちの拠点だった時代の暮らしを、鯛網漁、鍛冶、保命酒の展示からたどれます。', '這座市立資料館位於鞆城遺址的高地。透過鯛魚網捕、鍛冶及保命酒展品，可了解昔日船隻在港內候潮時的生活。', 'This city museum occupies the hilltop site of former Tomo Castle. Displays on sea-bream net fishing, blacksmithing and hōmeishu liqueur trace the life of a harbour where boats waited for the tide.'],
+    feature: ['保命酒の店先の復元と鯛網の模型を見てから外へ。高台の眺めと、常夜燈のそばで見た水際の高さを比べると、港の地形が分かります。', '先看保命酒店面復原與捕鯛模型，再到戶外比較高地視野和常夜燈旁的水面高度，理解港口地形。', 'Look for the reconstructed hōmeishu storefront and model of the sea-bream fishery. Outside, compare the elevated view with the water-level perspective beside the Joyato lantern.'],
+    access: ['JR福山駅から鞆鉄バスで「鞆の浦」下車、坂を上って徒歩約5分。', '從 JR 福山站搭鞆鐵巴士到「鞆之浦」，沿坡道步行約 5 分鐘。', 'Take the Tomotetsu bus from JR Fukuyama Station to Tomonoura, then walk uphill for about five minutes.'],
+    hours: ['9:00–17:00（最終入館16:30）。月曜休館（祝日の場合は翌日）、12月28日～1月3日休館。', '9:00–17:00，16:30 停止入館。週一休館，遇國定假日順延一天；12 月 28 日至 1 月 3 日休館。', '9:00–17:00, last entry 16:30. Closed Mondays, or the next day if Monday is a public holiday, and December 28–January 3.'],
+    fee: ['一般150円、高校生以下無料。', '一般票 150 日圓，高中生以下免費。', '¥150 general admission. Free for high-school students and younger visitors.'],
+    tip: ['入口前で建物と城跡の石標を一緒に撮れます。船の時間が決まっている日は高台から渡船場へ下りる時間も見込んでください。', '館前可把建築與城跡石碑一同入鏡。若安排搭船，請預留從高地走到渡船碼頭的時間。', 'Frame the building and the castle-site marker together at the entrance. If you are catching a ferry, allow time to walk down to the pier.'],
+  },
+  {
+    slug: 'sensuijima-island',
+    source: 'https://www.city.fukuyama.hiroshima.jp/soshiki/kanko/232824.html',
+    photo: ['https://okayamastyle.com/sensuijima/', 1000, 698],
+    names: ['仙酔島', '仙醉島', 'Sensuijima Island'],
+    address: ['福山市鞆町 仙酔島', '福山市鞆町仙醉島', 'Sensuijima, Tomocho, Fukuyama'],
+    operator: ['環境省広島事務所（国立公園の問い合わせ）・福山市（市営渡船）', '環境省廣島事務所（國立公園諮詢）、福山市（市營渡船）', 'Ministry of the Environment’s Hiroshima Office (national park enquiries) and Fukuyama City (municipal ferry)'],
+    about: ['鞆の浦の沖に浮かぶ瀬戸内海国立公園の島です。福山市営渡船で海峡を渡ると、港町の石畳から岩の海岸と砂浜に景色が変わります。', '仙醉島位於鞆之浦外海，屬於瀨戶內海國立公園。搭市營渡船穿過水道，港町石板路轉為岩岸與沙灘。', 'Sensuijima lies off Tomonoura in Setonaikai National Park. Cross the channel aboard the municipal ferry to trade the harbour’s paved lanes for rocky shore and sandy beach.'],
+    feature: ['五色岩へ続く海岸遊歩道は2026年2月に再開しました。桟橋で帰りの便を確認してから公開区間を往復し、岩肌の色の違いを観察しましょう。', '通往五色岩的海岸步道於 2026 年 2 月重新開放。先在碼頭確認回程船班，再沿開放路段往返，觀察岩層的色澤變化。', 'The coastal path leading to the Five-Coloured Rocks reopened in February 2026. Check your return sailing at the pier, then walk the open stretch out and back, looking at the bands of colour in the rock.'],
+    access: ['JR福山駅から鞆鉄バスで鞆の浦へ。鞆町の福山市営渡船場から仙酔島桟橋まで約5分。', '從 JR 福山站搭鞆鐵巴士至鞆之浦，再從鞆町的福山市營渡船碼頭搭船約 5 分鐘抵達仙醉島。', 'Take a Tomotetsu bus from JR Fukuyama Station to Tomonoura. The crossing from the Fukuyama municipal ferry pier takes about five minutes.'],
+    hours: ['島への往復は市営渡船の運航時刻に合わせます。', '往返請依市營渡船時刻安排。', 'Plan your visit around the municipal ferry timetable.'],
+    fee: ['市営渡船は大人240円、こども120円。', '市營渡船成人 240 日圓、兒童 120 日圓。', 'Municipal ferry fare: ¥240 for adults, ¥120 for children.'],
+    tip: ['小浦から田ノ浦への海岸遊歩道は通行止めです。浜の陸側から弧を描く砂浜と島影を撮り、立入禁止箇所の手前で折り返しましょう。', '小浦至田之浦的海岸步道仍封閉。可從沙灘靠陸側拍攝弧形海岸與島影，遇到封閉標示就折返。', 'The coastal path between Koura and Tanoura remains closed. Photograph the curve of the beach from the landward side and turn back at closure signs.'],
+    links: [{ url: 'https://www.city.fukuyama.hiroshima.jp/soshiki/kanko/91534.html', label: ['市営渡船の時刻表と運賃', '市營渡船時刻與票價', 'Municipal ferry timetable and fare'] }],
+  },
+  {
+    slug: 'shinshoji-zen-museum',
+    source: 'https://szmg.jp/topics/article/965',
+    photo: ['https://oniwa.garden/shinshoji-temple-kotei-%E7%A5%9E%E5%8B%9D%E5%AF%BA-%E6%B4%B8%E5%BA%AD/', 860, 645],
+    names: ['神勝寺 禅と庭のミュージアム', '神勝寺禪與庭園博物館', 'Shinshoji Zen Museum and Gardens'],
+    address: ['福山市沼隈町上山南91', '福山市沼隈町上山南91', '91 Kamisanna, Numakumacho, Fukuyama'],
+    operator: ['神勝寺（寺務所）', '神勝寺（寺務所）', 'Shinshoji Temple office'],
+    about: ['沼隈の谷に広がる神勝寺では、寺院建築と庭園を歩きながら禅文化に触れられます。荘厳堂では禅画、アートパビリオン「洸庭」では現代美術を鑑賞できます。', '神勝寺位於沼隈山谷，可沿庭園步道看寺院建築、了解禪文化。莊嚴堂展出禪畫，「洸庭」則是現代藝術展館。', 'Set in a Numakuma valley, Shinshoji brings together temple buildings, gardens and Zen art. See Zen paintings in the Sōgondō and contemporary art in the Kōtei pavilion.'],
+    feature: ['先に洸庭の鑑賞回を確認し、待ち時間は庭園へ。橋の先に浮かぶ船のような屋根と、伝統的な堂宇の軒を見比べましょう。', '先查看洸庭的觀賞場次，再利用等待時間逛庭園。比較橋那頭船形展館的屋頂和傳統寺院的屋簷。', 'Check the Kōtei session times first and spend any wait in the gardens. Compare the pavilion’s boat-like roof across the bridge with the eaves of the temple halls.'],
+    access: ['JR福山駅6番のりばから鞆鉄バスで「天神山」下車、徒歩約15分。土日祝の直行便は公式アクセス案内を確認。', '從 JR 福山站第 6 乘車處搭鞆鐵巴士，在「天神山」下車後步行約 15 分鐘。週末及假日直達班次見官方交通資訊。', 'Take a Tomotetsu bus from stop 6 at JR Fukuyama Station to Tenjinyama, then walk about 15 minutes. Check the official access page for weekend and holiday direct buses.'],
+    hours: ['2026年12月31日まで9:00–17:00（最終受付16:30）。2027年1月1日から休業。', '2026 年 12 月 31 日前 9:00–17:00，16:30 停止售票；2027 年 1 月 1 日起暫停營業。', 'Through December 31, 2026: 9:00–17:00, last admission 16:30. Closed from January 1, 2027.'],
+    fee: ['大人1,800円、大学生・高校生1,000円、中学生・小学生500円。', '成人 1,800 日圓，大學生與高中生 1,000 日圓，國中生與小學生 500 日圓。', 'Adults ¥1,800, university and high-school students ¥1,000, elementary and junior high-school students ¥500.'],
+    tip: ['洸庭の外観は庭園の通路側から橋と一緒に撮影。飲食施設は営業していないため、食事は福山駅周辺で済ませておくと動きやすくなります。', '可在庭園步道上把洸庭外觀與橋一併入鏡。園內餐飲設施暫停營業，可先在福山站周邊用餐。', 'Frame the Kōtei exterior and its bridge from the garden path. With on-site dining suspended, eat near Fukuyama Station before heading out.'],
+    links: [{ url: 'https://szmg.jp/access/', label: ['公式アクセス案内', '官方交通資訊', 'Official transport details'] }],
+  },
+  {
+    slug: 'kannabe-honjin',
+    source: 'https://www.city.fukuyama.hiroshima.jp/site/miryoku2023/288935.html',
+    photo: ['https://dive-hiroshima.com/en/explore/1624/', 1024, 683],
+    names: ['神辺本陣', '神邊本陣', 'Kannabe Honjin'],
+    address: ['福山市神辺町川北528', '福山市神邊町川北528', '528 Kawakita, Kannabecho, Fukuyama'],
+    operator: ['一般財団法人 菅波教育文化振興財団', '一般財團法人菅波教育文化振興財團', 'Suganami Educational and Cultural Promotion Foundation'],
+    about: ['西国街道の神辺宿に残る西本陣。江戸時代に大名が休泊した建物で、御成門、本陣座敷、番所をまとまって見ることができます。', '這座西本陣保存在西國街道的神邊宿，江戶時代供大名歇息。御成門、本陣座敷與番所至今仍可一同欣賞。', 'This former western honjin survives in Kannabe, a post town on the Saigoku Highway. The gate, reception rooms and guardhouse show how the compound accommodated travelling feudal lords.'],
+    feature: ['黒い塀沿いに歩き、街道に面した門と番所の位置を確認。予約見学では黒田家の家紋瓦と、宿泊者を示した関札にも注目しましょう。', '沿黑牆找面向街道的正門與番所。預約入內時，可留意黑田家的家紋瓦和標示住宿者身分的關札。', 'Follow the dark wall and locate the gate and guardhouse from the street. On a booked visit, look for the Kuroda family crest on roof tiles and the name boards used for guests.'],
+    access: ['JR福塩線の神辺駅から徒歩約10分。', '從 JR 福鹽線神邊站步行約 10 分鐘。', 'About ten minutes on foot from Kannabe Station on the JR Fukuen Line.'],
+    hours: ['土・日曜10:00–12:00。1週間前までに要予約。雨天、お盆、年末年始は非公開。', '週六、日 10:00–12:00，須提前一週預約。雨天、盂蘭盆節及年末年初暫停開放。', 'Saturday and Sunday, 10:00–12:00. Book at least one week ahead. Closed in rain, during Obon and over New Year.'],
+    fee: ['無料。', '免費。', 'Free.'],
+    tip: ['通行の邪魔にならない場所から黒塀と門を一枚に。吉備津神社と組み合わせる日は、本陣の予約時間を先に決めてから福塩線の便を選びましょう。', '在不妨礙通行的位置，把黑牆與正門一起入鏡。若同一天參觀吉備津神社，先確定本陣預約時段，再選福鹽線班次。', 'Frame the dark wall and gate from a spot that leaves the road clear. If visiting Kibitsu Shrine the same day, book the honjin first and plan trains around that appointment.'],
+    links: [{ url: 'https://www.suganami-zaidan.org/', label: ['見学予約の案内', '參觀預約資訊', 'Tour booking information'] }],
+  },
+  {
+    slug: 'bingo-kibitsu-shrine',
+    source: 'https://www.fukuyama-kanko.com/travel/tourist/detail.php?id=44',
+    photo: ['https://ameblo.jp/arakokitabi/entry-12806774321.html', 1120, 840],
+    names: ['備後一宮 吉備津神社', '備後一宮吉備津神社', 'Bingo Ichinomiya Kibitsu Shrine'],
+    address: ['福山市新市町宮内400', '福山市新市町宮內400', '400 Miyauchi, Shinichicho, Fukuyama'],
+    operator: ['備後一宮 吉備津神社', '備後一宮吉備津神社社方', 'Bingo Ichinomiya Kibitsu Shrine'],
+    about: ['新市の宮内に鎮座する備後国の一宮。806年の創建と伝わり、本殿と木造狛犬は国の重要文化財です。', '神社坐落於新市宮內，是備後國一宮。相傳創建於 806 年，本殿及木造狛犬列為日本重要文化財。', 'In Shinichi’s Miyauchi district, this shrine holds the historic rank of ichinomiya for Bingo Province. Its founding is traditionally dated to 806. The main sanctuary and wooden guardian dogs are Important Cultural Properties.'],
+    feature: ['参道を上がって朱色の社殿へ。本殿の屋根の曲線と、軒下で朱と白が切り替わる柱まわりを見ていきましょう。', '沿參道走向朱紅社殿，留意本殿屋頂的曲線以及簷下朱紅與白色交替的柱間。', 'Follow the approach uphill to the vermilion shrine buildings. Look for the sweeping roofline of the main sanctuary and the change from red to white under its eaves.'],
+    access: ['JR福塩線の新市駅から徒歩約20分。中国バス金丸行きの「一の宮」停留所も利用できます。', '從 JR 福鹽線新市站步行約 20 分鐘，也可搭往金丸的中國巴士到「一之宮」站。', 'Walk about 20 minutes from Shinichi Station on the JR Fukuen Line, or take a Chugoku bus towards Kanemaru to Ichinomiya.'],
+    hours: ['境内は常時公開。社務所8:30–17:00。', '境內全天開放；社務所 8:30–17:00。', 'Grounds open at all hours. Shrine office 8:30–17:00.'],
+    fee: ['参拝無料。', '參拜免費。', 'Free to visit.'],
+    tip: ['参道の端から社殿の屋根と木立を一緒に撮影。社名が同じ岡山の神社もあるので、地図では「福山市新市町宮内」を確認してください。', '站在參道側邊，把社殿屋頂與林木一同入鏡。岡山有同名神社，導航時請確認地址為福山市新市町宮內。', 'From the side of the approach, frame the shrine roof against the trees. A shrine in Okayama shares the name, so check that your map destination says Miyauchi, Shinichi, Fukuyama.'],
+    links: [{ url: 'https://bingokibitujinja.com/', label: ['神社公式サイト', '神社官方網站', 'Official shrine website'] }],
+  },
 ];
 
 function localize<T>(values: [T, T, T]): Record<Locale, T> {
@@ -171,8 +247,47 @@ export const nearby: Attraction[] = entries.map(entry => {
     map: `${entry.names[0]} ${entry.address[0]}`,
     photo: { src: `/images/nearby/${entry.slug}.webp`, source, width, height },
     operator: localize(entry.operator),
+    links: entry.links?.map(link => ({ url: link.url, label: localize(link.label) })),
     ja: copy(0),
     zh: copy(1),
     en: copy(2),
   };
 });
+export const nearbyItineraries = [
+  {
+    title: localize(['鞆の浦の港町を歩く', '步行探索鞆之浦港町', 'Walk the historic harbour']),
+    description: localize([
+      '鞆港の水際から高台へ。常夜燈と雁木を見て、対潮楼の座敷から島々を眺め、資料館で港の仕事と暮らしをたどります。',
+      '從鞆港水邊走上高地。先看常夜燈與碼頭石階，再到對潮樓眺望島嶼，最後到資料館了解港町的產業與生活。',
+      'Start by the lantern and stepped landing. Take in the island view at Taichoro, then walk uphill to the museum to see how people worked and lived around the harbour.',
+    ]),
+    slugs: ['tomonoura-joyato', 'fukuzenji-taichoro', 'tomonoura-history-folklore-museum'],
+  },
+  {
+    title: localize(['渡船で仙酔島へ', '搭渡船遊仙醉島', 'Take the ferry to Sensuijima']),
+    description: localize([
+      '鞆町の市営渡船場から約5分。桟橋で帰りの便を確認し、海岸の公開区間を往復します。',
+      '從鞆町市營渡船碼頭搭船約 5 分鐘。上島先確認回程班次，再沿海岸開放路段往返。',
+      'The municipal crossing takes about five minutes. Check your return sailing, then walk the open stretch of coastal path out and back.',
+    ]),
+    slugs: ['sensuijima-island'],
+  },
+  {
+    title: localize(['沼隈の岬と禅庭園', '沼隈海岬與禪庭園', 'Numakuma’s cape and Zen gardens']),
+    description: localize([
+      '海沿いの阿伏兎観音と、内陸の神勝寺へ。移動には車か路線バスを使います。神勝寺は2027年1月1日から休業します。',
+      '走訪海岬上的阿伏兔觀音與山谷中的神勝寺，兩處之間可搭巴士或開車。神勝寺自 2027 年 1 月 1 日起暫停營業。',
+      'Pair the cliffside Kannon hall with Shinshoji in the inland valley. Travel between them by car or bus. Shinshoji closes from January 1, 2027.',
+    ]),
+    slugs: ['abuto-kannon', 'shinshoji-zen-museum'],
+  },
+  {
+    title: localize(['福塩線で神辺と新市へ', '搭福鹽線遊神邊與新市', 'Ride the Fukuen Line to Kannabe and Shinichi']),
+    description: localize([
+      '神辺宿の本陣と新市の備後一宮を組み合わせます。本陣は先に見学を予約し、その時間に合わせて列車を選びましょう。',
+      '把神邊宿本陣與新市的備後一宮排在同一天。先預約本陣的參觀時間，再依預約安排火車班次。',
+      'Pair Kannabe’s historic post station with Bingo’s principal shrine in Shinichi. Book the honjin first, then choose trains that fit your appointment.',
+    ]),
+    slugs: ['kannabe-honjin', 'bingo-kibitsu-shrine'],
+  },
+];
