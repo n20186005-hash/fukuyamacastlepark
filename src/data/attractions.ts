@@ -1,8 +1,11 @@
-export const attractions = [
+import { nearby, type Attraction } from './nearby';
+
+export const attractions: Attraction[] = [
   {
     "slug": "fukuyama-auto-clock-museum",
     "map": "福山自動車時計博物館 福山市",
     "source": "https://www.facm.net/",
+    "operator": { "ja": "能宗文化財団", "zh": "能宗文化財團", "en": "Noso Cultural Foundation" },
     "ja": {
       "name": "福山自動車時計博物館",
       "address": "福山市北吉津町3-1-22",
@@ -25,7 +28,7 @@ export const attractions = [
     },
     "en": {
       "name": "Fukuyama Auto & Clock Museum",
-      "address": "福山市北吉津町3-1-22",
+      "address": "3-1-22 Kitayoshizucho, Fukuyama",
       "about": "An interactive museum displaying classic cars and clocks; follow the museum’s visitor information.",
       "feature": "An interactive museum displaying classic cars and clocks; follow the museum’s visitor information.",
       "access": "About 12 minutes on foot from JR Fukuyama Station north exit.",
@@ -33,6 +36,6 @@ export const attractions = [
       "fee": "Adults ¥900, junior/senior high students ¥600, children ¥300; special discount days apply.",
       "tip": "Check official notices for temporary closures, events and transport before travelling."
     }
-  }
+  },
+  ...nearby,
 ];
-export const attractionGroups = [{ slugs: attractions.map(a => a.slug) }];

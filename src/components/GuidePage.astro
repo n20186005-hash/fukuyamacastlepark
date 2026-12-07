@@ -4,6 +4,8 @@ import SectionTitle from './SectionTitle.astro';
 import ArrowIcon from './ArrowIcon.astro';
 import { content as contentData } from '../data/content';
 import { site } from '../data/site';
+import { nearby } from '../data/nearby';
+import { localizedPath } from '../i18n';
 import type { Locale } from '../i18n';
 
 interface Props {
@@ -246,6 +248,11 @@ const brand = locale === 'en' ? site.nameEn : site.name;
             ))}
           </div>
           <p><a class="museum-guide-link" href={`${locale === 'ja' ? '' : `/${locale}`}/guides/fukuyama-auto-clock-museum/`}>{locale === 'ja' ? '福山自動車時計博物館のご案内' : locale === 'zh' ? '福山自動車時計博物館參觀指南' : 'Visit Fukuyama Auto & Clock Museum'} →</a></p>
+          <ul>
+            {nearby.map(place => (
+              <li><a class="museum-guide-link" href={localizedPath(`/guides/${place.slug}/`, locale)}>{place[locale].name} →</a></li>
+            ))}
+          </ul>
           <div class="day-plan reveal">
             <h3>{c.nearby.dayPlanTitle}</h3>
             <div class="day-plan__steps" aria-label="おすすめモデルコース">
