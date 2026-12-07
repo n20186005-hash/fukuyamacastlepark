@@ -15,7 +15,10 @@ const relatedGroups = [
   ['myooin-temple', 'kusado-inari-shrine', 'kusado-sengen-museum'],
   ['tomonoura-joyato', 'fukuzenji-taichoro', 'tomonoura-history-folklore-museum', 'sensuijima-island'],
   ['abuto-kannon', 'shinshoji-zen-museum'],
-  ['kannabe-honjin', 'bingo-kibitsu-shrine'],
+  ['ota-family-residence', 'tomonoura-joyato', 'tomonoura-history-folklore-museum'],
+  ['nunakuma-shrine', 'bingo-ankokuji-temple', 'tomonoura-history-folklore-museum'],
+  ['kannabe-honjin', 'renjuku-kan-chazan-residence'],
+  ['susanoo-shrine', 'bingo-kibitsu-shrine', 'shinichi-history-folklore-museum'],
 ];
 const relatedSlugs = new Set(relatedGroups.filter(group => group.includes(slug)).flat());
 relatedSlugs.delete(slug);
