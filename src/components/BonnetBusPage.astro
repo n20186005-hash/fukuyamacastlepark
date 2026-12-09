@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import Ja from '../content/bonnet-buses/ja.md';
+import En from '../content/bonnet-buses/en.md';
+import Zh from '../content/bonnet-buses/zh.md';
+import { localizedPath, localeMeta, locales, type Locale } from '../i18n';
+import { site } from '../data/site';
+const { locale } = Astro.props as { locale: Locale };
+const path = '/guides/fukuyama-bonnet-buses/';
+const url = site.domain + localizedPath(path, locale);
+const home = localizedPath('/', locale);
+const parent = localizedPath('/guides/fukuyama-auto-clock-museum/', locale);
+const data = {
+ ja: { Content: Ja, title: '福山のボンネットバスを見分ける：日野 BA14 と BH15', desc: '福山の博物館で保存される日野BA14とBH15の見分け方、見学と試乗の確認方法。', home: '福山城公園', visit: '博物館案内', back: '福山城公園へ戻る' },
+ zh: { Content: Zh, title: '福山長鼻巴士怎麼認？認識日野 BA14 與 BH15', desc: '認識福山博物館保存的日野BA14與BH15，以及參觀和試乘前如何確認。', home: '福山城公園', visit: '博物館參觀指南', back: '返回福山城公園' },
+ en: { Content: En, title: 'How to tell Fukuyama’s bonnet buses apart: Hino BA14 and BH15', desc: 'Identify Fukuyama’s Hino BA14 and BH15 bonnet buses and check viewing and ride arrangements.', home: 'Fukuyama Castle Park', visit: 'Museum visitor guide', back: 'Back to Fukuyama Castle Park' },
+}[locale];
+const Content = data.Content;
+const image = site.domain + '/images/bonnet-buses/hino-ba14.jpg';
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: data.title, description: data.desc, inLanguage: localeMeta[locale].htmlLang, mainEntityOfPage: url, image };
+---
+<!doctype html>
+<html lang={localeMeta[locale].htmlLang}>
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>{data.title} | {data.home}</title><meta name="description" content={data.desc} />
+<link rel="canonical" href={url} />
+{locales.map(l => <link rel="alternate" hreflang={localeMeta[l].htmlLang} href={site.domain + localizedPath(path,l)} />)}
+<link rel="alternate" hreflang="x-default" href={site.domain + path} />
+<meta property="og:type" content="article" /><meta property="og:title" content={data.title} /><meta property="og:description" content={data.desc} /><meta property="og:url" content={url} /><meta property="og:image" content={image} /><meta property="og:locale" content={localeMeta[locale].ogLocale} />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={data.title} /><meta name="twitter:description" content={data.desc} /><meta name="twitter:image" content={image} />
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+</head>
+<body>
+<header class="site-header attraction-header"><div class="shell site-header__inner">
+<a class="brand" href={home}><span class="brand__mon">福</span><span>{data.home}</span></a>
+<nav class="site-nav"><a href={parent}>{data.visit}</a></nav>
+<div class="lang-switch">{locales.map(l => <a class:list={['lang-switch__item', l === locale && 'is-current']} href={localizedPath(path,l)} hreflang={localeMeta[l].htmlLang}>{l === 'ja' ? '日本語' : l === 'zh' ? '繁體中文' : 'English'}</a>)}</div>
+</div></header>
+<main><section class="section"><div class="shell bonnet-article"><Content /><p><a href={parent}>{data.visit} →</a></p></div></section></main>
+<footer class="site-footer"><div class="shell"><a href={home}>{data.back}</a></div></footer>
+</body></html>
+<style>
+.bonnet-article :global(img) { max-width: 100%; height: auto; }
+.bonnet-article :global(h2) { margin-block: 2rem 0.8rem; }
+.bonnet-article :global(h3) { margin-block: 1.2rem 0.4rem; }
+.bonnet-article :global(p) { margin-block: 0.8rem; }
+@media (max-width:720px) { .attraction-header .site-header__inner { flex-wrap:wrap; gap:8px; padding-block:10px; } .attraction-header .lang-switch { margin-left:0; flex-shrink:0; } }
+</style>

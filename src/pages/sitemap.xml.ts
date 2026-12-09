@@ -4,7 +4,7 @@ import { locales, localizedPath, localeMeta } from '../i18n';
 import { site } from '../data/site';
 
 export const GET: APIRoute = () => {
-  const pages = ['/', ...attractions.map(place => `/guides/${place.slug}/`)];
+  const pages = ['/', ...attractions.map(place => `/guides/${place.slug}/`), '/guides/fukuyama-bonnet-buses/'];
   const urls = pages.flatMap(path => {
     const variants = locales.map(locale => ({
       lang: localeMeta[locale].htmlLang,

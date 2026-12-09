@@ -130,6 +130,7 @@ const labels = {
           <p>{plan.advice}</p>
           <h3>{trip.highlights}</h3>
           <p>{p.feature}</p>
+          {isMuseum && <p><a href={localizedPath('/guides/fukuyama-bonnet-buses/', locale)}>{locale === 'ja' ? '日野 BA14・BH15 ボンネットバスの見分け方' : locale === 'zh' ? '認識日野 BA14 與 BH15 長鼻巴士' : 'Identify the Hino BA14 and BH15 bonnet buses'} →</a></p>}
         </div>
       </section>
 
