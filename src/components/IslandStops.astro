@@ -1,0 +1,83 @@
+---
+import type { Locale } from '../i18n';
+const { locale } = Astro.props as {locale: Locale};
+const lang = {ja: 0, zh: 1, en: 2}[locale];
+const groups = [
+  {
+    heading: ['桟橋から浜へ', '從碼頭走到沙灘', 'From the pier to the beach'],
+    intro: ['短い滞在なら浜で折り返します。御膳山は桟橋から西へ向かう別の寄り道です。','時間有限可在沙灘折返。想從高處回望鞆港，可從碼頭另往西走一趟御膳山。','For a short visit, turn back at the beach. For a higher view towards Tomo, make a separate detour west from the pier to Mount Gozen.'],
+    stops: [
+      ['5z5EQUyWurbYALLq9',
+       ['福山市営渡船 仙酔島桟橋','福山市營渡船仙醉島乘船處','Fukuyama Municipal Ferry · Sensuijima Pier'],
+       ['このピンは島から鞆へ戻る乗り場です。行きは鞆町側から約5分。島では船が着くとすぐ折り返すので、帰りは船が見える前に桟橋で待ちましょう。','這個定位在島上，回鞆之浦時用它導航。去程從鞆町一側上船，航程約 5 分鐘。船抵達島上後隨即折返，回程請提早到棧橋候船。','Save this pin for the return crossing to Tomo. The outward ferry leaves from Tomo and takes about five minutes. It turns around on arrival, so be at the island pier before it docks.']],
+      ['6fFrxLwx96iz7mHh6',
+       ['御膳山','御膳山','Mount Gozen'],
+       ['島の西側から、渡ってきた海峡と鞆の町を見返す場所です。木々の切れ間に船の航跡を探すと、短い船旅の道筋が分かります。浜へは桟橋側に戻ります。','御膳山在島的西側，從林間空隙回望鞆町和剛才渡過的水道。等一班船駛過，沿著白色尾浪就能看出航線。下山回碼頭一帶，再往沙灘走。','Look back towards Tomo through gaps in the trees on the western side of the island. Follow a ferry’s white wake to trace the channel you crossed. Return towards the pier before heading to the beach.']],
+      ['TKKdLXs3dEWsGtJC9',
+       ['鞆の浦海水浴場','鞆之浦海水浴場','Tomonoura Beach'],
+       ['名前に鞆の浦とありますが、砂浜は島の田ノ浦にあります。浜の端から弧を描く波打ち際を眺め、先の岩岸との違いを楽しめます。海水浴は開設と遊泳可の表示を確認してから。','名稱雖有鞆之浦，沙灘其實在島上的田之浦。站在沙灘一端，沿弧形水線望向岩岸，最容易看出兩種海岸的差別。想下水先確認當季開放公告及現場游泳標示。','Despite its name, the beach is at Tanoura on the island. From one end, trace the curve of the sand to where the rocky shore begins. Check seasonal opening notices and local swimming signs before entering the water.']]
+    ]
+  },
+  {
+    heading: ['海岸線と五色岩', '沿海岸看五色岩', 'Along the coast to the Five-Coloured Rocks'],
+    intro: ['五色岩方面は2026年2月12日に再開。小浦から田ノ浦の海岸線は引き続き通行止めです。開放区間を往復しましょう。','通往五色岩的路段已於 2026 年 2 月 12 日重開。小浦至田之浦的海岸路段仍封閉，請沿開放路段原路往返。','The path towards the rocks reopened on 12 February 2026. The Koura–Tanoura coastal section remains closed. Return by the same open path.'],
+    stops: [
+      ['nJZ8iuKMp5QDtFL57',
+       ['仙酔島 海岸線遊歩道','仙醉島海岸線遊步道','Sensuijima Coastal Trail'],
+       ['田ノ浦の浜から五色岩の案内を探します。砂浜を離れると岩の層が波打ち際まで続きます。帰りの船から逆算し、写真を撮る時間も含めて折り返し時刻を決めます。','從田之浦沙灘找往五色岩的指標。離開沙地後，能看到岩層一路伸到浪邊。先從回程船班倒推折返時間，把停下拍照和走回碼頭的時間都算進去。','Look for signs to Goshikiiwa by Tanoura Beach. Beyond the sand, layers of rock reach down to the waves. Set a turnaround time that leaves room for photo stops and the walk back to the ferry.']],
+      ['jQ5JtqQvPBE7smKa7',
+       ['仙人ヶ丘','仙人之丘（仙人ヶ丘）','Sennin-ga-oka · Hermit Hill'],
+       ['海岸線のピンの北東、浜から少し内陸に入った丘です。分岐で丘への道を確かめ、上りを加えるか決めます。五色岩を優先する日は海沿いの道を進みましょう。','小丘位在海岸步道定位點東北側，稍微偏向內陸。到岔路先看往丘上的指標，再決定是否加走這段坡路。若主要想看五色岩，沿海岸走即可。','This hill sits just inland, northeast of the coastal trail pin. Look for a signed turn uphill before deciding whether to add the climb. Stay on the coastal route if the rocks are your priority.']],
+      ['8Dvbm5pikDYTPfQ38',
+       ['五色岩','五色岩','Goshikiiwa · Five-Coloured Rocks'],
+       ['まず歩道から岩肌を広く見て、色の境目を探します。次に同じ層の濡れた部分と乾いた部分を比べると、光の当たり方で色が深く見える場所が分かります。','先從步道看整片岩壁，找出顏色交界，再沿同一條紋理比較乾燥和被浪打濕的部分。拍一張帶海面的全景，再拉近拍岩紋，不必走上濕岩。','Scan the rock face from the path for changes in colour, then follow one band from dry stone to a wet patch. Frame the sea in a wide shot and zoom in on the texture without stepping onto wet rock.']],
+      ['W7yM27zQRPHu71fP9',
+       ['下加美島','下加美島','Lower Kamijima'],
+       ['五色岩の南東に浮かぶ小島です。潮が引くと浅瀬が現れ、島との間の水面の幅が変わります。渡らずに仙酔島側から眺め、帰りに同じ場所で潮の変化を見比べましょう。','從五色岩往東南方找這座小島。退潮時淺灘露出，兩島間的水面也跟著變窄。留在仙醉島一側遠眺，回程從同一位置比較潮位，別把潮間帶當成通道。','Look southeast from the rocks for this small offshore island. The strip of water narrows as the tide falls. Compare it from the same spot on your return and stay on Sensuijima, even when the shallows are exposed.']]
+    ]
+  },
+  {
+    heading: ['山道から望む二つの展望台','走山徑看兩座展望台','Two viewpoints on the hill trails'],
+    intro: ['海岸散歩に上りを加えるなら、分岐の案内と船の時刻を見て一つ選びましょう。番号は地図の目印です。','想加走山徑，可按岔路指標與回程船班選一座。下列編號方便查找地點，無須依序走完。','Choose one climb according to trail signs and your return sailing. The numbers identify places and do not imply a continuous route.'],
+    stops: [
+      ['7Pogp3fWyEa84nXYA',
+       ['赤岩展望台','赤岩展望台','Akaiwa · Red Rock Observatory'],
+       ['五色岩のすぐ北にある高台です。海岸から近く見えても入口は山道側。分岐で階段を確認して上がり、浜で見た岩岸を上から眺めます。','展望台在五色岩北側高處。地圖上兩點很近，入口卻在山徑一側。從岔路找上行階梯，登高後再看剛才貼著海面延伸的岩岸。','The lookout is uphill just north of Goshikiiwa. The pins look close, but access is from the hill trail. Find the steps at the junction and compare the coast from above with the view at water level.']],
+      ['giP1prbWWTYRzYCP8',
+       ['烏ノ口展望台','烏之口展望台（烏ノ口展望台）','Torinokuchi Observatory'],
+       ['赤岩より南東、島の南端に近い展望台です。岬の先に広がる海を見たい日に。山道の案内をたどり、戻りの時間が足りなければ手前で引き返します。','位置比赤岩更往東南，靠近島的南端。想看岬角外的開闊海面，可把這裡當作山徑的主要目的地。沿山徑指標走，若時間不足就提早折返，別繞進封閉的岸線。','Farther southeast than Akaiwa, this lookout sits near the southern tip. Choose it for the open sea beyond the headland. Follow the hill trail signs and turn back early if time runs short, keeping clear of closed coastal sections.']]
+    ]
+  }
+];
+const mapLabel = ['Google マップで見る','在 Google 地圖查看','View in Google Maps'][lang];
+---
+<section id="island-stops" class="section section--paper-pale">
+  <div class="shell">
+    <h2>{['仙酔島の見どころと地図','仙醉島九處看點與地圖','Nine places to explore on Sensuijima'][lang]}</h2>
+    {groups.map(group => (
+      <div class="group">
+        <h3>{group.heading[lang]}</h3>
+        <p>{group.intro[lang]}</p>
+        {group.stops.map(([id, names, copy]) => (
+          <article>
+            <h4>{names[lang]}</h4>
+            <p>{copy[lang]}</p>
+            <a href={`https://maps.app.goo.gl/${id}`} aria-label={`${names[lang]} · ${mapLabel}`}>{mapLabel} ↗</a>
+          </article>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  section { scroll-margin-top: 9rem; padding-block: clamp(2.4rem,5vw,5rem); counter-reset: point; }
+  .shell { max-width: 58rem; }
+  h2 { font: 600 clamp(1.55rem,3vw,2.2rem)/1.35 "Yu Mincho",serif; }
+  .group { margin-top: 2.5rem; }
+  h3 { font-size: 1.4rem; font-weight: 600; }
+  p { margin-block: .5rem 1rem; max-width: 72ch; line-height: 1.8; }
+  article { position: relative; padding: 1.35rem 0 1rem 3rem; border-top: 1px solid var(--line); counter-increment: point; }
+  article::before { content: counter(point, decimal-leading-zero); position:absolute; left:0; font:1.5rem Georgia,serif; color:#835719; }
+  h4 { font-size: 1.18rem; font-weight: 600; }
+  a { display:inline-block; padding-block:.5rem; color:#893a2c; text-decoration:underline; text-underline-offset:.2em; }
+</style>

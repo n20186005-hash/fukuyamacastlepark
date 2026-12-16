@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import IslandStops from './IslandStops.astro';
 import notes from '../data/field-notes.json';
 import { attractions } from '../data/attractions';
 import type { Locale } from '../i18n';
@@ -117,7 +118,7 @@ const labels = {
               <figcaption>2012 · Taisyo / <a href="https://commons.wikimedia.org/wiki/File:Fukuyama_Auto_%26_Clock_Museum_20120526-3.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
             </figure>
           )}
-          <nav class="jump"><a href="#explore">{ideas}</a><a href="#route">{extra.route}</a><a href="#visit">{labels.visit}</a><a href="#faq">{labels.faq}</a></nav>
+          <nav class="jump"><a href="#explore">{ideas}</a>{slug === 'sensuijima-island' && <a href="#island-stops">{{ja:'島内9か所の地図', zh:'島上九處看點與地圖', en:'Nine island stops and maps'}[locale]}</a>}<a href="#route">{extra.route}</a><a href="#visit">{labels.visit}</a><a href="#faq">{labels.faq}</a></nav>
           <strong>{duration} · {p.fee}</strong>
           <p>{plan.type}</p>
           <p>{p.hours}</p>
@@ -146,6 +147,8 @@ const labels = {
           {isMuseum && <p><a href={localizedPath('/guides/fukuyama-bonnet-buses/', locale)}>{locale === 'ja' ? '日野 BA14・BH15 ボンネットバスの見分け方' : locale === 'zh' ? '認識日野 BA14 與 BH15 長鼻巴士' : 'Identify the Hino BA14 and BH15 bonnet buses'} →</a></p>}
         </div>
       </section>
+
+      {slug === 'sensuijima-island' && <IslandStops locale={locale} />}
 
       <section class="section" id="route">
         <div class="shell">
