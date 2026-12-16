@@ -64,3 +64,18 @@ The museum describes advance reservations for the listed kinds of groups with at
 
 ### What should I look at when taking photographs?
 From an area where photography is permitted, include the bonnet and side of the passenger body to show their proportions. Confirm the local rules before approaching or photographing an exhibit.
+
+### Which bus is older?
+The 1958 BA14 predates the 1961 BH15 by three years.
+
+### Which part is the bonnet?
+It is the engine cover projecting in front of the passenger compartment. Look from a front corner to see where the two meet.
+
+### Can I walk from Fukuyama Station?
+Allow about 12 minutes from the north exit to the museum, plus check-in time on event days.
+
+### What can I do without a ride?
+Count the side windows of the bus on view and compare the driver’s position with those in the museum’s passenger cars.
+
+### Is the Hiroshima City event at this site?
+Hiroshima City Transportation Museum hosts its own events at a separate venue. For the Fukuyama collection head to Fukuyama Auto & Clock Museum.

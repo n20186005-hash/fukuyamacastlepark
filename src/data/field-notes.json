@@ -1,0 +1,602 @@
+{
+  "fukuyama-auto-clock-museum": {
+    "minutes": "60–90",
+    "ja": {
+      "title": "運転席から見えるもの",
+      "experience": "車の速度計と時計を一つずつ選び、針が一周すると何が変わるか考えてみましょう。目盛りの間隔には、走行中でも一瞬で数字を読み取る工夫が表れます。",
+      "best": "体験を希望するなら午前中に係員に相談し、待つ間に蓄音機の展示へ。",
+      "combo": "北口から博物館へ直行し、帰りに天守北面の鉄板張りを見て駅へ戻ります。",
+      "question": "バス好きならどこに時間をかける？",
+      "answer": "車体を横から見られる場合は、日野BA14とBH15の客室の長さを比べてください。",
+      "fit": "車の造形だけでなく、機械をどう動かしたかに興味のある親子に向いています。"
+    },
+    "zh": {
+      "title": "從駕駛座看出去",
+      "experience": "各選一個車速錶和時鐘，想想指針繞一圈代表什麼。比較刻度間距，看看駕駛如何在行進中一眼讀出車速。",
+      "best": "想體驗乘車可在上午先詢問館員，等候時去看留聲機。",
+      "combo": "從北口直奔博物館，回程繞到天守北面看鐵板外牆，再回車站。",
+      "question": "喜歡巴士該多留意哪裡？",
+      "answer": "若能看到車側，可比較日野 BA14 與 BH15 的乘客車廂長度。",
+      "fit": "適合喜歡研究機械操作方式、想一起找出老車細節的親子。"
+    },
+    "en": {
+      "title": "A view from the driver’s seat",
+      "experience": "Pick a speedometer and a clock. What would a full sweep of each hand mean? Compare the spacing of the marks and see how quickly you can pick out a speed at a glance.",
+      "best": "Ask about hands-on activities in the morning and visit the gramophones while you wait.",
+      "combo": "Walk out from the north exit to the museum. Return via the iron-clad north face of the castle keep.",
+      "question": "Where should a bus enthusiast linger?",
+      "answer": "If the vehicles are visible in profile, compare the lengths of the passenger cabins on the Hino BA14 and BH15.",
+      "fit": "A good choice for families who enjoy working out how machines operated as much as admiring vintage bodywork."
+    }
+  },
+  "fukuyama-museum-of-art": {
+    "minutes": "60–90",
+    "ja": {
+      "title": "アーチの中の風景",
+      "experience": "芝生を横切るように視線を動かすと、赤い曲線の中で建物の直線がずれていきます。展示室でも同じ赤を探し、周囲の色で印象がどう変わるか見比べてください。",
+      "best": "開館直後に目当ての展示へ。前庭は帰りに回すと、鑑賞後に外の光で目を休められます。",
+      "combo": "午前は所蔵品展、昼食後は隣の歴史博物館で草戸千軒の町並みを歩きます。",
+      "question": "城と美術館を一枚に収めるには？",
+      "answer": "前庭から城側を向き、木々の切れ目に天守が見える位置を探します。アーチの一部を手前に残してみてください。",
+      "fit": "瀬戸内の作家と欧州美術を同じ日に楽しみたい人に。特定の作品が目的なら展示リストを先に確認しましょう。"
+    },
+    "zh": {
+      "title": "拱門裡的風景",
+      "experience": "沿草坪邊緣橫移，看紅色弧線裡的建築直線如何錯開。進展室後再找同樣的紅，觀察周圍配色如何改變觀感。",
+      "best": "開館先看最想看的展，離館時再到前庭，讓眼睛適應戶外光線。",
+      "combo": "上午看館藏展，午餐後到附近的歷史博物館走進草戶千軒街景。",
+      "question": "怎麼把城堡和美術館拍在一起？",
+      "answer": "從前庭望向城堡，在樹梢間找得到天守的位置，讓一部分紅色拱門留在前景。",
+      "fit": "適合想同一天欣賞瀨戶內藝術家與歐洲藝術的人。若為特定作品而來，先查當期展單。"
+    },
+    "en": {
+      "title": "A landscape inside the arch",
+      "experience": "Move sideways along the lawn and watch the straight edges of the building slide through the red curve. Look for a similar red indoors. How do the colours around it change its intensity?",
+      "best": "Go straight to your chosen show at opening time. Save the lawn for a break in daylight afterwards.",
+      "combo": "Spend the morning with the collection. After lunch, walk through medieval Kusado Sengen at the nearby history museum.",
+      "question": "How can I frame the castle with the museum?",
+      "answer": "Face the castle from the forecourt and look for a gap in the trees that reveals the keep. Leave a sliver of the red arch in the foreground.",
+      "fit": "Come for the combination of European art and artists linked to the Inland Sea. Check the current list if you have one work in mind."
+    }
+  },
+  "kusado-sengen-museum": {
+    "minutes": "60–90",
+    "ja": {
+      "title": "荷揚げから食卓まで",
+      "experience": "船着き場で荷を受け取った人の目線で、通りから家の奥までをたどります。器の口の広さや底の形を見て、運ぶ、蓄える、食べるのどれに向くか考えてみましょう。",
+      "best": "図録も選ぶ日は10時以降に売店へ。朝一番なら先に常設展を回ります。",
+      "combo": "午前は復元の町へ。午後は草戸大橋方面へ移動し、明王院から川と町の位置関係を確かめます。",
+      "question": "遺跡そのものは駅の近くですか？",
+      "answer": "駅近くにあるのは復元展示です。発掘の舞台は芦田川の河床で、二つの場所は離れています。",
+      "fit": "城主よりも職人や商人の暮らしに関心がある人には、城と同じくらい時間を取りたい場所です。"
+    },
+    "zh": {
+      "title": "從卸貨到上桌",
+      "experience": "想像自己在船埠接貨，沿街走到屋內。觀察器物的口徑和底部形狀，猜猜哪一件適合搬運、儲藏或盛飯。",
+      "best": "想買圖錄可在上午十點後逛商店。開館就到的話，先參觀常設展。",
+      "combo": "上午逛復原街區，下午往草戶大橋移動，從明王院一帶對照河流與聚落的位置。",
+      "question": "遺址本身也在車站附近嗎？",
+      "answer": "車站旁是復原展，實際發掘地在蘆田川河床，兩地相隔一段距離。",
+      "fit": "若比起城主更想了解工匠和商人的日常，這裡值得留和城堡一樣多的時間。"
+    },
+    "en": {
+      "title": "From landing stage to dinner table",
+      "experience": "Follow an imaginary delivery from the landing along the street to a house. Study the rims and bases of the vessels. Which would you use to carry goods, store them or serve a meal?",
+      "best": "The shop sells catalogues from 10am. Early arrivals can start with the permanent exhibition.",
+      "combo": "Explore the reconstructed streets in the morning. Head towards Kusado Bridge after lunch to place the river and settlement in the landscape around Myōōin.",
+      "question": "Is the excavation site near the station too?",
+      "answer": "The reconstruction is near the station. The original finds came from the bed of the Ashida River some distance away.",
+      "fit": "Give this as much time as the castle if the lives of merchants and craftspeople interest you more than those of lords."
+    }
+  },
+  "myooin-temple": {
+    "minutes": "30–45",
+    "ja": {
+      "title": "川の繁栄を映す二つの屋根",
+      "experience": "鎌倉時代末期の本堂再建から室町時代前期の塔建立へ。草戸千軒が栄えた頃に境内が整いました。少し離れると、横に広がる本堂と上へ伸びる塔の違いが際立ちます。",
+      "best": "軒下の細部を見るなら日が高いうちに。曇りの日は明暗差が小さく、木組みを追いやすくなります。",
+      "combo": "午前に駅近くの歴史博物館で町の模型を見てから草戸へ。境内ではまず川の方向を確かめます。",
+      "question": "五重塔の全体を見た後は？",
+      "answer": "下層と上層の屋根の幅を見比べ、上へいくほど輪郭がどう細くなるかを追います。",
+      "fit": "木造建築を細部まで見たい人なら、二つの国宝を歩いて見比べられるのが魅力です。"
+    },
+    "zh": {
+      "title": "兩座屋頂見證河港繁華",
+      "experience": "從鎌倉末期重建本堂到室町初期興建五重塔，正逢草戶千軒繁盛。退遠幾步，本堂向兩側延展，塔身則把視線帶向高處。",
+      "best": "趁天光充足看簷下細節。陰天明暗反差小，更容易看清木構。",
+      "combo": "上午在車站旁的歷史博物館看聚落復原展示，再往草戶。進寺後先辨認河流方向。",
+      "question": "看完五重塔全貌後還能看什麼？",
+      "answer": "比較底層和頂層的屋簷寬度，再由下往上看塔身輪廓如何逐層收窄。",
+      "fit": "喜歡木造細節的旅客可在同一座庭院近距離比較兩座國寶。"
+    },
+    "en": {
+      "title": "Two roofs above a river town",
+      "experience": "The hall was rebuilt in the late Kamakura period and the pagoda followed in the early Muromachi period as Kusado Sengen prospered. Step back to see how the hall spreads sideways while the pagoda draws your eye up.",
+      "best": "Visit in full daylight. Cloud cover softens the shadows beneath the eaves and makes the timber joints easier to read.",
+      "combo": "Start with the reconstructed town at the history museum near the station. Travel to Kusado and locate the river from the temple grounds.",
+      "question": "What comes after the full view of the pagoda?",
+      "answer": "Compare the span of the lowest roof with the highest, then follow the way the silhouette narrows from tier to tier.",
+      "fit": "Especially rewarding for fans of timber architecture who want to compare two national treasures within a single precinct."
+    }
+  },
+  "kusado-inari-shrine": {
+    "minutes": "25–40",
+    "ja": {
+      "title": "川岸から見た朱色の重なり",
+      "experience": "川側では一つの赤い塊に見える社殿が、近づくにつれて柱、手すり、屋根に分かれます。踊り場で振り返ると、歩いてきた道の傾斜もよくわかります。",
+      "best": "階段が乾いた明るい時間に。雨上がりは川側から全景を楽しむだけでも色の対比が鮮やかです。",
+      "combo": "草戸大橋から参道へ。参拝後は公道で明王院へ移り、朱塗りと木肌の違いを見比べます。",
+      "question": "階段を減らしても見どころはありますか？",
+      "answer": "川沿いから斜面全体を見て、下の鳥居までを往復するだけでも高低差が伝わります。",
+      "fit": "川と町を違う高さから見たい人には、上りながら景色が変わる参道が楽しい場所です。"
+    },
+    "zh": {
+      "title": "河岸望見的層層朱紅",
+      "experience": "從河畔看成一片的紅色，走近後才分出柱子、欄杆和屋頂。在平台回望，更能感受剛才走過的坡度。",
+      "best": "選白天天光足、階梯乾爽時參拜。雨後留在河邊看全景，色彩對比也很鮮明。",
+      "combo": "從草戶大橋接上參道，參拜後走公共道路到明王院，比較朱漆和木頭原色。",
+      "question": "少走階梯還有看頭嗎？",
+      "answer": "從河邊看完整山坡，再走到下方鳥居折返，就能感受社殿的高低落差。",
+      "fit": "喜歡從不同高度看河流和街區的人，沿參道上行就能感受視野變化。"
+    },
+    "en": {
+      "title": "Layers of vermilion above the river",
+      "experience": "The single red shape seen from the river breaks into pillars, railings and rooflines as you approach. Look back from a landing to see the gradient of the route you just climbed.",
+      "best": "Choose daylight and dry steps. After rain the colours stand out beautifully even from the riverbank.",
+      "combo": "Approach from Kusado Bridge and follow the public road to Myōōin afterwards to compare painted surfaces with bare timber.",
+      "question": "Can I enjoy the shrine with fewer stairs?",
+      "answer": "Take in the hillside from the river, then walk to the lower torii and back for a sense of the rise.",
+      "fit": "Choose this climb if you enjoy seeing a river town from a succession of heights."
+    }
+  },
+  "fukuyama-rose-park": {
+    "minutes": "30–60",
+    "ja": {
+      "title": "市民が育てた街の記憶",
+      "experience": "空襲で市街地の約8割が焼けた福山で、住民が花を植えたのは暮らしに潤いを取り戻すためでした。同じ色の二品種を選び、つぼみから満開までの花形を比べてみましょう。",
+      "best": "祭りの雰囲気なら例年5月中旬。花の細部をゆっくり見るなら、催しが始まる前の朝がおすすめです。",
+      "combo": "朝に花壇を一周し、駅に戻って城の北側へ。戦後に再建された天守と公園の歩みを重ねてみてください。",
+      "question": "品種名を忘れずに撮るには？",
+      "answer": "名札を一枚撮ってから同じ株の全景と花のアップを順に撮ると、帰宅後も照合できます。",
+      "fit": "花の名前を覚えるのが好きなら一時間ほど。花の少ない時期には街歩きの休憩に向きます。"
+    },
+    "zh": {
+      "title": "市民種出的城市記憶",
+      "experience": "空襲燒毀福山約八成市區，居民種花，希望為日常生活找回生氣。挑兩個同色品種，從花苞一路比較到盛開時的花形。",
+      "best": "想看祭典可選每年五月中旬左右。想慢慢看花，選活動開始前的清晨。",
+      "combo": "早晨繞花壇一圈，再回車站往城北走，把戰後重建的天守和公園的故事連起來。",
+      "question": "拍完花怎麼記住品種？",
+      "answer": "先拍名牌，再拍同一株的全貌和花朵特寫，回家翻相簿就能對照。",
+      "fit": "喜歡辨認品種可留一小時，花少時也適合當作市區散步的休息點。"
+    },
+    "en": {
+      "title": "A city replanted by its residents",
+      "experience": "Air raids destroyed about four fifths of urban Fukuyama. Residents planted roses to bring colour back into daily life. Pick two varieties of the same colour and compare their shapes from tight bud to open bloom.",
+      "best": "For festival atmosphere aim for mid-May. For quiet close-ups come in the morning before events start.",
+      "combo": "Circle the beds early, then return via the station to the north side of the castle. The rebuilt keep tells a second story of postwar recovery.",
+      "question": "How can I remember the varieties I photographed?",
+      "answer": "Photograph the label first, then the whole bush and a close-up of the same bloom. Your camera roll becomes a field guide.",
+      "fit": "Allow an hour if you like identifying cultivars. Between blooms it works well as a pause on a city walk."
+    }
+  },
+  "tomonoura-joyato": {
+    "minutes": "20–35",
+    "ja": {
+      "title": "潮の高さを読む石段",
+      "experience": "港の向こうから常夜燈の位置を覚え、近くでは雁木の乾いた段と濡れた段の境を探します。船から見た灯りと、船を降りる人が頼った足場を一緒に想像できます。",
+      "best": "夕方は空の色が残るうちに一度撮り、帰りのバスに余裕があれば水面に映る光を待ちます。",
+      "combo": "午後に太田家住宅の蔵を見てから港へ。雁木沿いを回り、最後は対岸側から灯台を振り返ります。",
+      "question": "なぜ高さが12.1メートルもあるように見えないの？",
+      "answer": "海中の基礎から頂部の宝珠までの高さです。潮が満ちると見える部分が短くなります。",
+      "fit": "船や港の仕組みが好きなら、石段と灯台の両方が見える岸辺に時間を使いましょう。"
+    },
+    "zh": {
+      "title": "從石階讀潮位",
+      "experience": "先從港灣另一頭記住常夜燈的位置，走近再找雁木石階乾濕交界。想像船員從海上辨認燈光，到靠岸時尋找落腳處的過程。",
+      "best": "傍晚趁天空還有顏色先拍一張，若回程巴士時間充裕，再等水面映出燈光。",
+      "combo": "下午先看太田家住宅的酒藏，沿港邊石階繞行，最後從港灣另一側回望燈塔。",
+      "question": "為什麼看起來沒有 12.1 公尺高？",
+      "answer": "高度從海底基座算到頂部寶珠，漲潮時露出水面的部分會縮短。",
+      "fit": "喜歡研究港口運作的人，值得在能同時看見燈塔和石階的岸邊多停一會。"
+    },
+    "en": {
+      "title": "Reading the tide on the steps",
+      "experience": "Locate the lantern from across the harbour. Up close, look for the boundary between wet and dry stone on the gangi steps. Imagine steering towards the light and then choosing a step to land on.",
+      "best": "Arrive while the sky still holds some colour. If the return bus allows, wait for reflections to appear on the water.",
+      "combo": "See the Ota family storehouses in the afternoon, follow the quay past the steps and look back at the lantern from across the basin.",
+      "question": "Why does the lantern look shorter than 12.1 metres?",
+      "answer": "The measurement runs from its underwater foundation to the finial. A rising tide hides more of that height.",
+      "fit": "Spend time on the quay if you enjoy seeing how boats once approached and landed in a tidal port."
+    }
+  },
+  "fukuzenji-taichoro": {
+    "minutes": "25–40",
+    "ja": {
+      "title": "使節を迎えた座敷",
+      "experience": "1690年頃に建てられた客殿では、朝鮮通信使と日本の学者や書家が交流しました。まず部屋の奥から柱の間に海を探し、次に座って客人が見た水平線をたどります。",
+      "best": "島の輪郭がはっきりする見通しのよい午前に。逆光が強いときは座敷の奥に下がって目を慣らします。",
+      "combo": "朝は座敷から島を眺め、港へ下りて市営渡船へ。今度は船から鞆の屋根を振り返ります。",
+      "question": "幕末の歴史とも関係がありますか？",
+      "answer": "いろは丸事件の際、坂本龍馬ら海援隊と紀州藩がここで談判しました。",
+      "fit": "移動を抑えて島景と外交史を一度に味わいたい人に向いています。"
+    },
+    "zh": {
+      "title": "迎接使節的客廳",
+      "experience": "約建於 1690 年的客殿曾是朝鮮通信使與日本學者、書法家交流的場所。先從室內深處找柱間的海，再坐下追尋當年賓客眼前的水平線。",
+      "best": "選能見度好的上午看島嶼輪廓。逆光強烈時先退到室內深處，讓雙眼適應。",
+      "combo": "上午從客殿看島，再下到港口搭市營渡船，換從船上回望鞆町屋頂。",
+      "question": "這裡也與幕末歷史有關嗎？",
+      "answer": "伊呂波丸事件發生後，坂本龍馬等海援隊成員曾在此與紀州藩談判。",
+      "fit": "想少走路又想看島景、了解外交史，可把時間留給這間客殿。"
+    },
+    "en": {
+      "title": "A reception room for envoys",
+      "experience": "Built around 1690, the guest hall brought Korean envoys together with Japanese scholars and calligraphers. Find the sea between the posts from the back of the room, then sit to recover a guest’s view of the horizon.",
+      "best": "A clear morning brings out the island silhouettes. If the glare is strong, step back into the room and let your eyes adjust.",
+      "combo": "See the islands from the hall, then descend to the municipal ferry and look back at the rooftops of Tomo from the water.",
+      "question": "What happened here near the end of the shogunate?",
+      "answer": "Sakamoto Ryōma and his Kaientai companions negotiated with the Kishu domain here after the Iroha Maru incident.",
+      "fit": "A strong choice for a short stay combining island views and diplomatic history in one room."
+    }
+  },
+  "abuto-kannon": {
+    "minutes": "30–45",
+    "ja": {
+      "title": "岬に集まる二つの願い",
+      "experience": "海から目を堂内に移すと、壁に奉納された乳房形の絵馬が並びます。海路の安全を願う人と、子授けや安産を願う人が同じ岬を訪れてきた歴史を伝えます。",
+      "best": "風の穏やかな午前を選び、帰りのバス時刻から停留所への徒歩15分と階段を下りる時間を引いておきます。",
+      "combo": "岬を先に訪ね、帰りの便で福山駅へ。午後は駅北口の城で石垣と海辺の岩盤の違いを見比べます。",
+      "question": "高いところが苦手でも楽しめますか？",
+      "answer": "下の参道から朱塗りの支柱を見上げるだけでも岩場との関係が分かります。上の縁まで進まずに折り返せます。",
+      "fit": "岬の地形と建築の関係を見たい人向きです。階段を避けたい日は対潮楼の島景も候補です。"
+    },
+    "zh": {
+      "title": "海岬上的兩種祈願",
+      "experience": "視線從海面移回堂內，可見牆上奉納的乳房造型繪馬。這座海岬既迎接祈求航海平安的人，也迎接祈求得子與順產的家庭。",
+      "best": "選風勢平穩的上午，從回程班次倒推步行到車站的 15 分鐘，另留時間下階梯。",
+      "combo": "上午先到岬角，再搭車回福山站。下午從北口去看城牆石垣，比較人工砌石與海岸岩盤。",
+      "question": "怕高也適合來嗎？",
+      "answer": "從下方參道仰望朱紅支柱就能看出建築如何依附岩壁，可在登上高處外廊前折返。",
+      "fit": "適合想看海岬地形與建築如何結合的人。想減少爬梯可考慮對潮樓的島景。"
+    },
+    "en": {
+      "title": "Two kinds of prayer on the cape",
+      "experience": "Turn from the sea to the breast-shaped votive plaques lining the hall. They tell a second story alongside the prayers of sailors, that of families hoping to conceive or for a safe birth.",
+      "best": "Choose a calm morning. Count back from your return bus, allowing 15 minutes to reach the stop plus time to descend the steps.",
+      "combo": "Visit the cape first and return to Fukuyama Station. In the afternoon compare the natural rock at the coast with the fitted stonework of the castle by the north exit.",
+      "question": "Is there a good option if heights bother me?",
+      "answer": "Look up at the vermilion supports from the lower approach to see how they meet the rock. Turn back before the high veranda.",
+      "fit": "Worth the detour for cliff architecture. Consider the island view from Taichoro if you prefer less climbing."
+    }
+  },
+  "tomonoura-history-folklore-museum": {
+    "minutes": "45–60",
+    "ja": {
+      "title": "港を支えた手仕事",
+      "experience": "鯛網の模型で船と網の位置を追い、鍛冶の展示では船上で必要になりそうな道具を探します。保命酒の店先まで来ると、港で人と品物が動く様子がつながります。",
+      "best": "暑い日は朝の涼しいうちに坂を上ります。港を見下ろしてから入館すると模型の向きがつかみやすくなります。",
+      "combo": "午前に資料館で商家の店先を見て、坂を下りて太田家住宅へ。実際の蔵の奥行きを確かめてから常夜燈へ進みます。",
+      "question": "鞆城の天守を見学できますか？",
+      "answer": "ここは城跡に立つ資料館です。高台の立地を生かし、港の入口がどこまで見通せるか試してみてください。",
+      "fit": "港の道具や店構えに興味がある人は、ここで漁や商いの背景を知ってから鞆を歩くのがおすすめです。"
+    },
+    "zh": {
+      "title": "支撐港口的手藝",
+      "experience": "在鯛魚網捕模型上找船與網的位置，到鍛冶展區找船上可能用到的工具。走到保命酒店面前，漁獲、工匠和商人的關係就串了起來。",
+      "best": "炎熱日子趁早晨涼爽時上坡，入館前先俯瞰港灣，再看模型更容易辨認方向。",
+      "combo": "上午在資料館看店面，下坡到太田家住宅看真正的酒藏有多深，再往常夜燈走。",
+      "question": "能參觀鞆城天守嗎？",
+      "answer": "這裡是建在城址上的資料館。可利用高地視野，看看從這裡能望見多少港口入口。",
+      "fit": "想知道港邊工具和老店背後的漁業與商業故事，可把這裡當作鞆町第一站。"
+    },
+    "en": {
+      "title": "The trades behind a working port",
+      "experience": "Trace boats and nets on the sea-bream fishing model. Look for tools a crew might need among the smithing exhibits. By the time you reach the medicinal liquor shopfront, the links between crews, craftspeople and merchants become clear.",
+      "best": "Climb in the cool of the morning on hot days. A look down at the harbour helps orient the models inside.",
+      "combo": "Start at the recreated shopfront, descend to the Ota residence to see how far its stores extend, then continue to the harbour lantern.",
+      "question": "Can I tour the keep of Tomo Castle?",
+      "answer": "The museum occupies the former castle site. Use its elevated position to see how much of the harbour entrance was visible from here.",
+      "fit": "Start here if the tools and shopfronts of a fishing port make you curious about how people earned a living."
+    }
+  },
+  "sensuijima-island": {
+    "minutes": "60–120",
+    "ja": {
+      "title": "船の目線から岩の目線へ",
+      "experience": "渡船から浜の曲線を覚え、上陸したら波打ち際と岩の層が交わる場所を歩道から探します。濡れた岩と乾いた岩で色がどう変わるかにも注目です。",
+      "best": "午前の便で渡り、帰りの候補を二便選びます。最初の便に間に合うように折り返せば、撮影が長引いても安心です。",
+      "combo": "対潮楼で島の位置を見てから渡船へ。五色岩方面の開放区間を往復し、鞆へ戻って港で昼食を取ります。",
+      "question": "島での時間が短い場合は？",
+      "answer": "桟橋から近い海辺で船の出入りを眺めます。往復の歩行時間が足りない日は五色岩を次回に回しましょう。",
+      "fit": "船と海岸散歩を楽しみたい人向きです。渡船を待つ余裕がない日は鞆側から島を眺めましょう。"
+    },
+    "zh": {
+      "title": "從船上看海灣，到岸上讀岩層",
+      "experience": "搭船時記住沙灘的弧線，上岸後從步道尋找浪花與岩層交會的地方。再看同一片岩石乾濕兩處的色澤差異。",
+      "best": "上午搭船，先選兩班回程船。以趕上較早一班為折返目標，沿途停下拍照也有餘裕。",
+      "combo": "先到對潮樓辨認島嶼，再搭船上島。沿五色岩方向開放路段原路往返，回鞆港吃午餐。",
+      "question": "上島後只剩一點時間怎麼玩？",
+      "answer": "在碼頭附近的岸邊看船進出。若步行往返時間不足，五色岩留到下次。",
+      "fit": "適合喜歡搭船和走海岸的人。若沒時間候船，可留在鞆町欣賞島景。"
+    },
+    "en": {
+      "title": "From the ferry to the rock layers",
+      "experience": "Trace the curve of the beach from the ferry. On land, look from the path for the place where the water meets the bands of rock. Compare the colour of the same layer where it is wet and dry.",
+      "best": "Cross in the morning and pick two return sailings. Aim for the earlier one so a photo stop need not disrupt the rest of the day.",
+      "combo": "Locate the island from Taichoro, cross by ferry and walk out and back along the open section towards Goshikiiwa. Return to Tomo for lunch.",
+      "question": "What if I have very little time ashore?",
+      "answer": "Watch the boats come and go by the landing. Save Goshikiiwa for another day if you lack time for the return walk.",
+      "fit": "Make the crossing for a boat trip and a coastal walk. With no margin for ferry waits, enjoy the view from Tomo."
+    }
+  },
+  "shinshoji-zen-museum": {
+    "minutes": "120–180",
+    "ja": {
+      "title": "明るい庭から暗闇の洸庭へ",
+      "experience": "庭の水面で光の揺れを見た後、洸庭の暗闇で目が慣れていく約25分を体験します。途中入退場と内部撮影はできません。暗い空間が苦手なら荘厳堂の禅画へ。",
+      "best": "年内は10時に荘厳堂へ入り、11時10分の洸庭を目安に早めに並ぶと移動に余裕ができます。",
+      "combo": "午前は庭と洸庭、午後は写経に40〜80分を確保。昼食と帰りの交通を先に手配してください。",
+      "question": "洸庭の席は予約できますか？",
+      "answer": "予約不要の先着順で定員があります。満員なら次の回を確認し、16時で閉まる荘厳堂を先に回ります。",
+      "fit": "庭と現代美術をゆっくり体験できる年内の半日がある人に向きます。"
+    },
+    "zh": {
+      "title": "從明亮庭園走進洸庭暗室",
+      "experience": "先觀察庭園水面的光影，再到洸庭體驗約 25 分鐘的黑暗，感受雙眼逐漸適應。中途不能進出，內部禁止攝影。怕黑可改看莊嚴堂禪畫。",
+      "best": "年底前可在十點先看莊嚴堂，再提早排隊等十一點十分的洸庭場次，留足移動時間。",
+      "combo": "上午看庭園和洸庭，下午留 40 至 80 分鐘抄經。午餐與回程交通要先安排。",
+      "question": "洸庭可以預約座位嗎？",
+      "answer": "採先到先入場，有人數限制。若額滿，先查下一場，趁下午四點前去看莊嚴堂。",
+      "fit": "適合能在 2026 年底前空出半天，慢慢欣賞庭園與當代藝術的人。"
+    },
+    "en": {
+      "title": "From sunlit gardens into Kōtei",
+      "experience": "Watch light move across the garden water before spending about 25 minutes adjusting to darkness inside Kōtei. Photography and mid-session entry or exit are prohibited. Choose the Zen paintings at Shōgondō if darkness troubles you.",
+      "best": "Through December 2026, try Shōgondō at 10am and join the queue early for the 11:10am Kōtei session.",
+      "combo": "Spend the morning in the gardens and Kōtei. Allow 40–80 minutes for sutra copying afterwards. Arrange lunch and return transport ahead of time.",
+      "question": "Can I reserve a seat at Kōtei?",
+      "answer": "Places are limited and allocated in arrival order. If full, check the next session and see Shōgondō before it closes at 4pm.",
+      "fit": "Choose this if you have half a day before the end of 2026 to explore gardens and contemporary art."
+    }
+  },
+  "kannabe-honjin": {
+    "minutes": "30–45",
+    "ja": {
+      "title": "街道から座敷までの格式",
+      "experience": "かつて神辺宿には東西二つの本陣がありました。西本陣では番所から門を見渡せる範囲を想像し、案内に沿って大名を迎えた座敷までの距離をたどります。",
+      "best": "土日の午前の予約を旅の起点に。雨天は非公開なので、出発前に天気と公開状況を確認します。",
+      "combo": "午前は本陣、午後は廉塾へ。旅人を迎える門と、塾生が毎日通った講堂の配置を比べます。",
+      "question": "関札にはどんな役割がありましたか？",
+      "answer": "宿泊者の名などを知らせる札です。屋根瓦の紋と見比べると、宿と大名家のつながりが浮かびます。",
+      "fit": "江戸時代の旅に関心があるなら予約して座敷まで。通過するだけなら街道沿いの外観を楽しめます。"
+    },
+    "zh": {
+      "title": "從街道走向上房",
+      "experience": "神邊宿曾有東西兩座本陣。到西本陣先想像從番所能看見多大範圍的門前街道，再隨導覽走向接待大名的座敷。",
+      "best": "以週末上午的預約為行程起點。雨天不開放，出發前先確認天氣與開放情況。",
+      "combo": "上午看本陣，下午去廉塾。比較迎接旅客的門和學生每天進出的講堂如何配置。",
+      "question": "關札有什麼用途？",
+      "answer": "木牌用來標示住宿者姓名等資訊。對照屋瓦上的家紋，可看出旅宿和大名家族的關係。",
+      "fit": "對江戶旅行史有興趣值得預約看座敷，路過則可欣賞街道上的外觀。"
+    },
+    "en": {
+      "title": "From the highway to the reception room",
+      "experience": "Kannabe once had an eastern and a western honjin. At the western one, imagine the view of the gate from the guardhouse and follow your guide towards the room where travelling lords were received.",
+      "best": "Build the trip around a weekend morning booking. Rain cancels opening, so confirm conditions before leaving.",
+      "combo": "Visit the honjin first and Renjuku after lunch. Compare the entrance for travellers with the layout of a classroom used daily.",
+      "question": "What were the sekifuda for?",
+      "answer": "These boards announced the names of guests. Read them alongside the crests on the tiles for clues to the families connected to the inn.",
+      "fit": "Book the rooms for a closer look at Edo travel. A passing visitor can still enjoy the street frontage."
+    }
+  },
+  "bingo-kibitsu-shrine": {
+    "minutes": "30–45",
+    "ja": {
+      "title": "屋根の曲線をたどる",
+      "experience": "参道の正面から棟の高さを確かめ、横へ数歩移って軒先の反りを見ます。白い壁を区切る朱の柱を目で追うと、奥行きのある社殿の形がつかめます。",
+      "best": "授与品を希望するなら社務所の開いている日中に。夕方は駅まで歩く20分も見込んでください。",
+      "combo": "新市駅から午前中に参拝し、駅方面へ戻って歴史民俗博物館で備後絣の模様を見ます。",
+      "question": "狛犬はすべて重要文化財ですか？",
+      "answer": "指定されているのは木造の狛犬です。参道の石像と区別し、公開状況は社務所で尋ねましょう。",
+      "fit": "神社建築をじっくり描いたり、屋根の形を比べたりしたい人には駅から歩く価値があります。"
+    },
+    "zh": {
+      "title": "沿著屋頂曲線看社殿",
+      "experience": "從參道正面看屋脊高度，再往側邊走幾步看簷角上翹的弧度。沿分隔白牆的朱柱往後看，社殿的縱深就清楚了。",
+      "best": "想請御守可選社務所開放的白天，傍晚另留二十分鐘步行回車站。",
+      "combo": "上午從新市站到神社，往車站方向折返，再到歷史民俗博物館看備後絣圖案。",
+      "question": "所有狛犬都是重要文化財嗎？",
+      "answer": "指定的是木造狛犬，與參道石像有別。可向社務所詢問當天是否展出。",
+      "fit": "喜歡寫生或比較神社屋頂造型的人，值得從車站走來細看。"
+    },
+    "en": {
+      "title": "Following the line of the roof",
+      "experience": "Check the ridge height from the approach, then move sideways to see the upsweep of the eaves. Follow the vermilion posts dividing the white walls to gauge the depth of the buildings.",
+      "best": "Come during office hours for amulets. Late in the day allow another 20 minutes to walk back to the station.",
+      "combo": "Walk from Shinichi Station in the morning, then return towards the station for the Bingo kasuri textiles at the local museum.",
+      "question": "Are all the guardian dogs designated cultural properties?",
+      "answer": "The designation covers wooden figures. Distinguish them from stone guardians outside and ask the office about viewing.",
+      "fit": "The walk from the station pays off for sketchers and anyone comparing shrine rooflines."
+    }
+  },
+  "ota-family-residence": {
+    "minutes": "35–60",
+    "ja": {
+      "title": "一軒の中にある二つの時代",
+      "experience": "通りから見える格子の隙間と、奥の蔵に光が入る場所を比べてみてください。保命酒を造った中村家と、海運に携わった太田家の歴史が同じ敷地に重なります。",
+      "best": "午前10時の開館に合わせれば、見学後に港へ抜けて昼食の場所を探せます。火曜は外観中心の散歩に。",
+      "combo": "先に歴史民俗資料館で復元店頭を見て、実際の住宅へ。帰りは荷物を港へ運ぶ道を想像しながら歩きます。",
+      "question": "お酒を飲まなくても面白いですか？",
+      "answer": "格子越しの光や店と住まいの境目が見どころです。建物の間取りだけでも商家の一日を想像できます。",
+      "fit": "町家の奥行きや仕事場の配置に関心があるなら、通りからの見学に加えて内部にも時間を取りましょう。"
+    },
+    "zh": {
+      "title": "一座商宅裡的兩個時代",
+      "experience": "比較臨街格柵的縫隙和後方酒藏的採光位置。釀造藥酒的中村家與從事海運的太田家，在同一處宅院留下不同時代的痕跡。",
+      "best": "十點開館時進去，看完正好向港邊走去找午餐。週二可改走街道欣賞外觀。",
+      "combo": "先在歷史民俗資料館看復原店面，再來看真實商宅，回程想像貨物如何從這裡送到港邊。",
+      "question": "不喝酒也值得來嗎？",
+      "answer": "格柵透進的光線、店鋪和住家的分界都值得細看。只看格局也能想像商家一天的生活。",
+      "fit": "想了解町家縱深和工作空間配置，值得留時間入內看。"
+    },
+    "en": {
+      "title": "Two families under one roof",
+      "experience": "Compare the narrow gaps in the street lattice with the openings that light the stores behind. The same plot preserves traces of the Nakamura family’s medicinal liquor business and the Ota family’s shipping interests.",
+      "best": "Arrive for the 10am opening and wander towards the port for lunch afterwards. On Tuesdays plan an exterior walk.",
+      "combo": "Visit the replica shopfront at the folklore museum first. After the real house, trace a possible delivery route to the waterfront.",
+      "question": "Is it interesting if I do not drink?",
+      "answer": "Look for filtered light through the lattice and the division between shop and home. The floor plan alone suggests a merchant’s daily routine.",
+      "fit": "Go inside if you enjoy discovering how workshops fit behind narrow town-house fronts."
+    }
+  },
+  "nunakuma-shrine": {
+    "minutes": "25–40",
+    "ja": {
+      "title": "海の神と組み立て式の舞台",
+      "experience": "平安時代の『延喜式』にも名が残る神社です。境内の能舞台は豊臣秀吉が愛用したと伝わります。客席側から床の高さと柱の間隔を見て、演者の動く広さを想像します。",
+      "best": "午前に港から離れ、日中の光で舞台の屋根の下を観察。行事中は参拝の列を優先してください。",
+      "combo": "安国寺から歩いて神社へ。舞台を見た後は海へ戻り、海神をまつる町の港を歩きます。",
+      "question": "今も舞台を運んで使いますか？",
+      "answer": "現在は固定されています。組み立て式だった時代を思い浮かべながら外側から見学できます。",
+      "fit": "舞台芸術が好きなら、公演のない日も舞台そのものを目当てに歩く価値があります。"
+    },
+    "zh": {
+      "title": "海神與組裝式舞台",
+      "experience": "神社之名見於平安時代的《延喜式》。相傳豐臣秀吉喜愛這座能舞台。從觀眾方向看台面高度與柱距，想像演員能活動的範圍。",
+      "best": "上午離開港邊，趁白天看舞台屋簷下的細節。遇上祭典請先讓參拜隊伍通行。",
+      "combo": "從安國寺步行到神社，看完舞台再往海邊，走一走這座祭祀海神的港町。",
+      "question": "現在舞台還會搬走使用嗎？",
+      "answer": "目前已固定在原地。可從外側觀察，想像昔日組裝搬運的樣子。",
+      "fit": "喜歡表演藝術的人，即使沒有演出也值得專程來看舞台本身。"
+    },
+    "en": {
+      "title": "A sea deity and a portable stage",
+      "experience": "The shrine appears in the Heian-period Engishiki records. Tradition associates the Noh stage with Toyotomi Hideyoshi. From the audience side, judge the floor height and space between posts available to a performer.",
+      "best": "Leave the waterfront in the morning for daylight under the stage roof. Give worshippers priority during ceremonies.",
+      "combo": "Walk from Ankokuji to the shrine. After the stage, return to the harbour of the community that honours a sea deity here.",
+      "question": "Does the stage still travel?",
+      "answer": "It is now fixed in place. Study it from outside and imagine how the parts once came together on each occasion.",
+      "fit": "The stage alone merits a detour for theatre lovers even on a day without a performance."
+    }
+  },
+  "bingo-ankokuji-temple": {
+    "minutes": "25–40",
+    "ja": {
+      "title": "港町の中世を探す",
+      "experience": "釈迦堂から少し下がり、軒の長い水平線と石の高さを見比べます。港に残る江戸時代の商家より古い時代へ、町の歴史をさかのぼれる場所です。",
+      "best": "安国寺の停留所で朝に下車すれば、港の店が開く前に境内を静かに歩けます。",
+      "combo": "釈迦堂から沼名前神社の能舞台へ。昼前に港へ下り、太田家住宅で町家の造りを見ます。",
+      "question": "庭はどこから見ると立体的ですか？",
+      "answer": "道の端から石が重なる位置を探し、横へ一歩動いて間隔を確かめます。庭の中には入らずに楽しめます。",
+      "fit": "港から少し離れて、仏教建築と庭を静かに眺めたい人に向きます。"
+    },
+    "zh": {
+      "title": "在港町尋找中世紀",
+      "experience": "從釋迦堂稍微退後，比較長長的屋簷水平線和庭石高度。從這裡可以追溯到港邊江戶商宅出現以前的鞆町。",
+      "best": "早上在安國寺站下車，趁港邊商店開門前安靜逛寺院。",
+      "combo": "從釋迦堂走到沼名前神社看能舞台，中午前下到港口，去太田家住宅看町家格局。",
+      "question": "從哪裡看庭園最有立體感？",
+      "answer": "在路邊找庭石互相重疊的角度，橫移一步看間距變化，全程留在步道即可。",
+      "fit": "適合想離開港邊人潮，靜看佛寺建築與庭園的人。"
+    },
+    "en": {
+      "title": "Medieval Tomo beyond the harbour",
+      "experience": "Step back from the Shaka Hall and compare the long level eaves with the uneven heights of the garden stones. Here the town’s story reaches further back than the Edo merchant houses by the water.",
+      "best": "Get off at Ankokuji in the morning for a quiet circuit before the harbour shops open.",
+      "combo": "Continue to the Noh stage at Nunakuma Shrine. Descend before lunch to see the merchant layout at the Ota residence.",
+      "question": "Where does the garden show the most depth?",
+      "answer": "Find a point on the path where two stones overlap. Move one step sideways to reveal the gap without entering the garden.",
+      "fit": "A good stop for a quieter look at Buddhist buildings and gardens away from the quays."
+    }
+  },
+  "renjuku-kan-chazan-residence": {
+    "minutes": "40–60",
+    "ja": {
+      "title": "二十人ほどの学びの場",
+      "experience": "各地から常時約20人の塾生が集まり、頼山陽が塾頭を務めた時期もあります。講堂から寮舎へ向かう道を目でたどり、読書と共同生活の距離を測ってみましょう。",
+      "best": "個人なら土日祝の午前に。修復中は受付で見学できる建物を聞き、公開部分から水路を探します。",
+      "combo": "本陣を予約した日は先にそちらへ。午後に廉塾を訪れ、16時までに見学を終えて駅へ戻ります。",
+      "question": "菅茶山はなぜ塾を藩に献上したのですか？",
+      "answer": "教育の場を長く残すためです。1796年の献上を機に私塾は福山藩の郷校になりました。",
+      "fit": "昔の学校や学生の日課に興味のある家族なら、講堂と水路だけでも話が広がります。"
+    },
+    "zh": {
+      "title": "約二十人的學習天地",
+      "experience": "來自各地的學生平時約有二十人，賴山陽也曾擔任塾長。目光從講堂移向宿舍，看看讀書與共同生活的空間相距多遠。",
+      "best": "散客可選週末或假日上午。修復期間先問接待處哪些建築開放，再從開放區尋找水道。",
+      "combo": "預約了本陣就先去本陣，下午看廉塾，四點前結束參觀再回車站。",
+      "question": "菅茶山為何將私塾獻給藩主？",
+      "answer": "為了讓教育延續下去。1796 年獻出校舍後，私塾成為福山藩鄉校。",
+      "fit": "對舊時學校和學生作息好奇的家庭，光看講堂和水道就有不少話題。"
+    },
+    "en": {
+      "title": "A school of about twenty students",
+      "experience": "Typically around twenty pupils from different regions studied here. Rai San’yō once led the school. Trace the distance from lecture hall to dormitory to picture how closely study and communal life were connected.",
+      "best": "Individual visitors can try a weekend or holiday morning. During restoration ask which buildings are open before looking for the water channel.",
+      "combo": "If you booked the honjin, visit it first. Spend the afternoon at Renjuku and finish by 4pm before returning to the station.",
+      "question": "Why did Kan Chazan give the school to the domain?",
+      "answer": "He wanted teaching to continue for future generations. The 1796 gift turned his private academy into a school of the Fukuyama domain.",
+      "fit": "Families curious about school life in the past will find plenty to discuss around the hall and waterway."
+    }
+  },
+  "shinichi-history-folklore-museum": {
+    "minutes": "40–60",
+    "ja": {
+      "title": "絣の輪郭が揺れる理由",
+      "experience": "布から少し離れて繰り返す模様を一つ選び、近くで糸の色の境目を追います。先に染めた糸を織るときのわずかなずれが、絣らしい柔らかな縁を生みます。",
+      "best": "午後に福塩線で帰る日は先に列車を選び、最後の10分を最初の布に戻る時間にします。",
+      "combo": "午前は吉備津神社、午後は博物館へ。社殿の柱の繰り返しと布の幾何学模様を見比べます。",
+      "question": "子どもと一緒に試せる見方は？",
+      "answer": "模様を一つ決めて、横にいくつ並ぶか数えます。次に縦の列で同じ形がどこから始まるか探します。",
+      "fit": "織物や服作りが好きなら、布を近くで見てから製作工程に戻る時間を取りましょう。"
+    },
+    "zh": {
+      "title": "絣織圖案為何帶著柔邊",
+      "experience": "退後挑一組反覆出現的圖案，再靠近看紗線變色的位置。先染好的紗線在織造時稍微錯位，就會形成絣織特有的柔和邊緣。",
+      "best": "下午搭福鹽線回程可先選班次，把最後十分鐘留給最初看過的那塊布。",
+      "combo": "上午先去吉備津神社，下午進博物館，比較社殿重複排列的柱子與布面幾何圖案。",
+      "question": "帶小朋友可以怎麼看？",
+      "answer": "選一個圖案，數數橫向重複幾次，再沿縱向尋找相同圖案從哪裡開始。",
+      "fit": "喜歡織品和製衣的人，值得在近看布料後再回頭研究製程。"
+    },
+    "en": {
+      "title": "Why kasuri edges look soft",
+      "experience": "Choose a repeating motif from a few steps away. Move closer to follow the colour changes on individual threads. Tiny shifts when pre-dyed threads are woven create the soft outline characteristic of kasuri.",
+      "best": "Pick your afternoon Fukuen Line train first. Reserve the last ten minutes to revisit the first textile you saw.",
+      "combo": "Visit Kibitsu Shrine in the morning and the museum after lunch. Compare the rhythm of the pillars with the geometry of the cloth.",
+      "question": "What can children look for?",
+      "answer": "Pick a motif and count its repeats across one row. Then look down the fabric to find where the same shape starts again.",
+      "fit": "If you sew or weave, leave time to double back from the cloth to the production process."
+    }
+  },
+  "susanoo-shrine": {
+    "minutes": "20–35",
+    "ja": {
+      "title": "城から移った門の内と外",
+      "experience": "境内から門の太い柱と横木を見て、本地堂の屋根へ視線を移します。城の部材と信仰の建物が同じ場所に残ることで、戸手の歴史が二重に見えてきます。",
+      "best": "静かに建物を見るなら祭礼日以外の午前に。神輿が目当てなら7月の祇園祭の最終日と交通規制を先に確認します。",
+      "combo": "上戸手で下車し参拝後、福塩線で新市へ。帰りの列車までの時間で歴史民俗博物館を訪ねます。",
+      "question": "地元で祇園さんと言われたら？",
+      "answer": "戸手では素盞嗚神社を祇園神社とも呼びます。鞆の祇園社とは別の場所なので最寄り駅を確認してください。",
+      "fit": "城巡りの途中でも、移築された門を探して福塩線を途中下車する楽しみがあります。"
+    },
+    "zh": {
+      "title": "從城門內側看神社",
+      "experience": "從境內看城門粗壯的柱子和橫木，再把目光移到本地堂屋頂。城郭構件與信仰建築並存，讓人看見戶手不同時期的歷史。",
+      "best": "想靜看建築選非祭典日的上午。想看神轎則先查七月祇園祭最後一天的日期與交通管制。",
+      "combo": "在上戶手下車參拜，再搭福鹽線到新市，利用回程列車前的空檔逛歷史民俗博物館。",
+      "question": "當地人說的祇園神社是哪裡？",
+      "answer": "戶手居民也稱素盞嗚神社為祇園神社。鞆町另有祇園社，請對照最近車站。",
+      "fit": "即使以城郭為旅行主題，也值得在福鹽線中途下車尋找移建的城門。"
+    },
+    "en": {
+      "title": "Looking out through a castle gate",
+      "experience": "Study the heavy uprights and crossbeams from inside the grounds, then turn to the roof of the Honjido. The transplanted castle gate and the religious building preserve two strands of Tode’s history in one place.",
+      "best": "For architecture choose a quiet morning outside festival dates. For portable shrines check the final day of July’s Gion festival and local traffic restrictions.",
+      "combo": "Get off at Kamitode, visit the shrine and continue by Fukuen Line to Shinichi for the folklore museum before your return train.",
+      "question": "What do locals mean by Gion Shrine?",
+      "answer": "In Tode this is another name for Susanoo Shrine. Tomo has a separate Gion shrine, so check the nearest station.",
+      "fit": "Even on a castle tour, the relocated gate makes a worthwhile stop along the Fukuen Line."
+    }
+  }
+}

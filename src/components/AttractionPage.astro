@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import notes from '../data/field-notes.json';
 import { attractions } from '../data/attractions';
 import type { Locale } from '../i18n';
 import { guideDetail } from '../data/guide-details';
@@ -14,6 +15,14 @@ const path = `/guides/${slug}/`;
 const url = site.domain + localizedPath(path, locale);
 const detail = guideDetail(slug, locale);
 const plan = visitPlanning(slug, locale);
+const entry = notes[slug as keyof typeof notes];
+const note = entry[locale];
+const [title,why,ideas,when,combo,length,worth,shortQ,bestQ,timeQ,unit,localOnly] = {
+  ja: [`${p.name}で何を楽しむ？`, '訪れたい理由', '見どころと体験', 'おすすめの時間帯', '一緒に巡るモデルコース', '滞在時間の目安', 'こんな方におすすめ', '短時間なら何を優先しますか？', 'いつ訪れるのがおすすめですか？', 'どのくらい時間を取ればいいですか？', '分', '現地での目安です。往復の交通と待ち時間は別に見込んでください。'],
+  zh: [`${p.name}怎麼玩？`, '為什麼值得來', '必看看點與在地體驗', '最佳到訪時段', '順遊行程建議', '建議停留時間', '適合誰來玩', '時間有限先看什麼？', '哪個時段最適合來？', '要留多久才夠？', ' 分鐘', '只計現場參觀，往返交通與排隊時間另計。'],
+  en: [`Things to Do ${slug === 'sensuijima-island' ? 'on' : 'at'} ${p.name}`, 'Why visit?', 'Highlights and experiences', 'Best time to visit', 'Suggested itinerary', 'How long to spend', 'Is it worth a visit?', 'What should I prioritise on a short visit?', 'When is the best time to come?', 'How much time should I set aside?', ' minutes', 'Allow extra time for travel and queues.'],
+}[locale];
+const duration = entry.minutes + unit;
 const photo = place.photo;
 const isMuseum = slug === 'fukuyama-auto-clock-museum';
 const relatedGroups = [
@@ -67,8 +76,8 @@ const labels = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{p.name} | {labels.home}</title>
-    <meta name="description" content={p.about} />
+    <title>{title} | {note.title}</title>
+    <meta name="description" content={note.title + " — " + p.about} />
     <link rel="canonical" href={url} />
     {locales.map(l => (
       <link rel="alternate" hreflang={localeMeta[l].htmlLang} href={site.domain + localizedPath(path, l)} />
@@ -79,7 +88,7 @@ const labels = {
   <body>
     <header class="site-header attraction-header">
       <div class="shell site-header__inner">
-        <a class="brand" href={home}><span class="brand__mon">福</span><span>{labels.home}</span></a>
+        <a class="brand" href="#top">{p.name}</a>
         <nav class="site-nav"><a href="#visit">{labels.visit}</a></nav>
         <div class="lang-switch">
           {locales.map(l => (
@@ -91,14 +100,11 @@ const labels = {
       </div>
     </header>
 
-    <main>
+    <main id="top">
       <section class="section section--ink">
         <div class="shell">
-          <h1>{p.name}</h1>
-          <p>{plan.type}</p>
-          <p>{p.hours}</p>
-          <p><a href="#reviews">{isMuseum ? `4.35 / 5 (${extra.count})` : extra.reviews}</a></p>
-          <p><a class="guide-map" href={maps}>{headings.map} ↗</a></p>
+          <h1>{title}</h1>
+          <p class="lead">{note.title}</p>
           {photo && (
             <figure>
               <img src={photo.src} width={photo.width} height={photo.height} alt={p.name} />
@@ -111,12 +117,18 @@ const labels = {
               <figcaption>2012 · Taisyo / <a href="https://commons.wikimedia.org/wiki/File:Fukuyama_Auto_%26_Clock_Museum_20120526-3.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
             </figure>
           )}
+          <nav class="jump"><a href="#explore">{ideas}</a><a href="#route">{extra.route}</a><a href="#visit">{labels.visit}</a><a href="#faq">{labels.faq}</a></nav>
+          <strong>{duration} · {p.fee}</strong>
+          <p>{plan.type}</p>
+          <p>{p.hours}</p>
+          <p><a href="#reviews">{isMuseum ? `4.35 / 5 (${extra.count})` : extra.reviews}</a></p>
+          <p><a class="guide-map" href={maps}>{headings.map} ↗</a></p>
         </div>
       </section>
 
       <section class="section" id="about" aria-labelledby="about-title">
         <div class="shell">
-          <h2 id="about-title">{headings.about}</h2>
+          <h2 id="about-title">{why}</h2>
           {place.operator && <p class="guide-management"><strong>{headings.operator}</strong><br />{place.operator[locale]}</p>}
           <p>{p.about}</p>
           <p><a href={place.source}>{labels.official} ↗</a></p>
@@ -125,16 +137,28 @@ const labels = {
 
       <section class="section section--paper-pale" id="explore">
         <div class="shell">
-          <h2>{trip.explore}</h2>
-          <h3>{trip.advice}</h3>
-          <p>{plan.advice}</p>
-          <h3>{trip.highlights}</h3>
-          <p>{p.feature}</p>
+          <h2>{ideas}</h2>
+          <ol class="features">
+            <li><h3>{trip.highlights}</h3><p>{p.feature}</p></li>
+            <li><h3>{trip.history}</h3><p>{detail.context}</p></li>
+            <li><h3>{note.title}</h3><p>{note.experience}</p></li>
+          </ol>
           {isMuseum && <p><a href={localizedPath('/guides/fukuyama-bonnet-buses/', locale)}>{locale === 'ja' ? '日野 BA14・BH15 ボンネットバスの見分け方' : locale === 'zh' ? '認識日野 BA14 與 BH15 長鼻巴士' : 'Identify the Hino BA14 and BH15 bonnet buses'} →</a></p>}
         </div>
       </section>
 
-      <section class="section" id="visit">
+      <section class="section" id="route">
+        <div class="shell">
+          <h2>{extra.route}</h2>
+          <ol class="attraction-route">
+            {detail.route.map(step => <li>{step}</li>)}
+          </ol>
+          <h3>{combo}</h3><p>{note.combo}</p>
+          <h3>{when}</h3><p>{note.best}</p>
+        </div>
+      </section>
+
+      <section class="section section--paper-pale" id="visit">
         <div class="shell">
           <h2>{headings.basics}</h2>
           <dl class="guide-facts">
@@ -151,25 +175,6 @@ const labels = {
         </div>
       </section>
 
-      <section class="section">
-          <div class="shell">
-            <h2>{headings.context}</h2>
-            <h3>{trip.history}</h3>
-            <p>{detail.context}</p>
-            <h3>{trip.architecture}</h3>
-            <p>{detail.route[1]}</p>
-          </div>
-      </section>
-
-      <section class="section section--paper-pale">
-        <div class="shell">
-          <h2>{extra.route}</h2>
-          <ol class="attraction-route">
-            {detail.route.map(step => <li>{step}</li>)}
-          </ol>
-        </div>
-      </section>
-
       <section class="section" id="visit-notes">
         <div class="shell"><h2>{trip.notice}</h2><p>{p.tip}</p></div>
       </section>
@@ -179,7 +184,10 @@ const labels = {
       </section>
 
       <section class="section" id="stay">
-        <div class="shell"><h2>{trip.stay}</h2><p>{plan.stay}</p></div>
+        <div class="shell">
+          <h2>{length}</h2><p><strong>{duration}</strong> · {localOnly}</p><p>{plan.advice}</p>
+          <h3>{worth}</h3><p>{entry[locale].fit}</p>
+          <h3>{trip.stay}</h3><p>{plan.stay}</p></div>
       </section>
 
       <section class="section section--paper-pale" id="reviews">
@@ -195,7 +203,7 @@ const labels = {
         </div>
       </section>
 
-      <section class="section section--paper-pale">
+      <section class="section" id="faq">
         <div class="shell">
           <h2>{labels.faq}</h2>
           <div class="faq-list">
@@ -203,6 +211,10 @@ const labels = {
             <article class="faq-item"><h3>{labels.q2}</h3><p>{p.fee}</p></article>
             <article class="faq-item"><h3>{labels.q3}</h3><p>{p.hours}</p></article>
             <article class="faq-item"><h3>{detail.question}</h3><p>{detail.answer}</p></article>
+            <article class="faq-item"><h3>{note.question}</h3><p>{note.answer}</p></article>
+            <article class="faq-item"><h3>{shortQ}</h3><p>{p.feature}</p></article>
+            <article class="faq-item"><h3>{bestQ}</h3><p>{note.best}</p></article>
+            <article class="faq-item"><h3>{timeQ}</h3><p>{duration} · {localOnly}</p><p>{plan.advice}</p></article>
             <article class="faq-item"><h3>{extra.mapQuestion}</h3><p>{p.address} · <a href={maps}>{headings.map}</a></p></article>
             <article class="faq-item"><h3>{trip.photoQuestion}</h3><p>{plan.photo}</p></article>
             <article class="faq-item"><h3>{trip.stayQuestion}</h3><p>{plan.stay}</p></article>
@@ -227,15 +239,35 @@ const labels = {
       </section>
     </main>
 
-    <footer class="site-footer"><div class="shell"><a href={home}>{labels.back}</a></div></footer>
+    <footer class="site-footer"><div class="shell"><strong>{p.name}</strong><a href={home}>{labels.back}</a></div></footer>
   </body>
 </html>
 
 <style>
+.attraction-header {position:sticky;background:var(--ink)}
+.attraction-header .brand {white-space:normal;letter-spacing:.025em;line-height:1.35;overflow-wrap:anywhere}
+.site-header__inner {padding-block:.65rem}
+.site-footer .shell,.jump {display:flex;gap:1rem 1.5rem;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:2rem}
+.site-footer strong {color:white}
+.jump {justify-content:flex-start;padding-block:1rem}
+.section {padding-block:clamp(2.4rem,5vw,5rem);scroll-margin-top:9rem}
+.section .shell {max-width:58rem;position:relative}
+h1,h2,.lead {font-family:"Yu Mincho",serif;text-wrap:balance;line-height:1.3}
+h1 {font-size:clamp(1.9rem,4vw,3.7rem)}
+h2 {font-size:clamp(1.55rem,3vw,2.2rem);margin-bottom:1rem}
+h3,.lead {font-size:1.2rem;margin-top:1.25rem;line-height:1.45}
+p {line-height:1.85;margin-top:.5rem;max-width:72ch}
+main a,footer a {text-decoration:underline;text-underline-offset:.22em}
+.features {counter-reset:feature}
+.features li {counter-increment:feature;position:relative;padding-left:3rem;margin-block:1.8rem}
+.features li::before {content:counter(feature,decimal-leading-zero);position:absolute;left:0;color:#835719;font:1.55rem Georgia,serif}
+.faq-item h3 {margin-top:0}
+@media(max-width:950px){.site-nav {display:none}.site-header__inner{flex-wrap:wrap;gap:.5rem}}
+
 .attraction-route { list-style: decimal; padding-inline-start: 1.5rem; }
 .attraction-route li + li { margin-top: 0.5rem; }
-figure { margin-block: 1.5rem 0; max-width: 60rem; }
-figure img { width: 100%; height: auto; max-height: min(48svh, 34rem); object-fit: contain; object-position: left; }
+figure { margin-block: 1.5rem 0; max-width: 60rem; text-align:center; }
+figure img { width: 100%; height: auto; max-height: min(48svh, 34rem); object-fit: contain; object-position: center; }
 .guide-management { border-inline-start: 3px solid currentColor; padding: 0.6rem 1rem; margin-block: 0.8rem; }
 .guide-facts { display: grid; grid-template-columns: fit-content(10rem) minmax(0, 1fr); gap: 0.5rem 1rem; margin-block: 1.2rem; }
 .guide-facts dt { font-weight: 700; }
