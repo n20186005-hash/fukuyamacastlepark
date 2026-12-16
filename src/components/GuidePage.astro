@@ -4,7 +4,8 @@ import SectionTitle from './SectionTitle.astro';
 import ArrowIcon from './ArrowIcon.astro';
 import { content as contentData } from '../data/content';
 import { site } from '../data/site';
-import { nearby, nearbyItineraries } from '../data/nearby';
+import { attractions } from '../data/attractions';
+import { nearbyItineraries } from '../data/nearby';
 import { localizedPath } from '../i18n';
 import type { Locale } from '../i18n';
 
@@ -13,8 +14,11 @@ interface Props {
 }
 const { locale } = Astro.props;
 const c = contentData[locale];
-const itineraryPlaces = new Map(nearby.map(place => [place.slug, place]));
+const itineraryPlaces = new Map(attractions.map(place => [place.slug, place]));
 const itinerarySlugs = new Set(nearbyItineraries.flatMap(route => route.slugs));
+const featured = new Set(c.nearby.items.map(spot => spot.slug));
+const localStops = attractions.filter(place => !itinerarySlugs.has(place.slug) && !featured.has(place.slug));
+const stationAlt = {ja:'福山駅北口から見た福山城',zh:'從福山站北口望見的福山城',en:'Fukuyama Castle from the north exit of Fukuyama Station'}[locale];
 const brand = locale === 'en' ? site.nameEn : site.name;
 ---
 
@@ -210,6 +214,10 @@ const brand = locale === 'en' ? site.nameEn : site.name;
                   </div>
                 </article>
               ))}
+              <details class="station-view">
+                <summary>{stationAlt}</summary>
+                <img src="/images/fukuyama-station-approach.jpg" alt={stationAlt} width="1280" height="960" loading="lazy" />
+              </details>
             </div>
             <div class="access-map reveal">
               <div class="map-board" role="img" aria-label={c.access.mapLabel}>
@@ -235,34 +243,44 @@ const brand = locale === 'en' ? site.nameEn : site.name;
         <div class="shell">
           <SectionTitle eyebrow={c.nearby.eyebrow} title={c.nearby.title} description={c.nearby.description} />
           <div class="nearby-grid reveal">
-            {c.nearby.items.map((spot) => (
-              <article class="nearby-card">
-                <div class="nearby-card__image">
-                  <img src={spot.image} alt={spot.alt} width={spot.width} height={spot.height} loading="lazy" />
-                </div>
-                <div class="nearby-card__body">
-                  <span class="nearby-card__time">{spot.time}</span>
-                  <h3>{spot.title}</h3>
-                  <p>{spot.text}</p>
-                  <p class="nearby-card__tag">{spot.tag}</p>
-                </div>
-              </article>
-            ))}
+            {c.nearby.items.map(spot => {
+              const photo = spot.slug ? itineraryPlaces.get(spot.slug)!.photo! : {src:spot.image, width:spot.width, height:spot.height};
+              const Card = spot.slug ? 'a' : 'article';
+              const href = spot.slug === 'tomonoura-joyato' ? '#tomo-walk' : spot.slug ? localizedPath(`/guides/${spot.slug}/`, locale) : undefined;
+              return (
+                <Card class="nearby-card" href={href}>
+                  <div class="nearby-card__image">
+                    <img src={photo.src} alt={spot.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                  </div>
+                  <div class="nearby-card__body">
+                    <span class="nearby-card__time">{spot.time}</span>
+                    <h3>{spot.title}</h3>
+                    <p>{spot.text}</p>
+                    <p class="nearby-card__tag">{spot.tag}{href && <span aria-hidden="true"> →</span>}</p>
+                  </div>
+                </Card>
+              );
+            })}
           </div>
-          <p><a class="museum-guide-link" href={`${locale === 'ja' ? '' : `/${locale}`}/guides/fukuyama-auto-clock-museum/`}>{locale === 'ja' ? '福山自動車時計博物館のご案内' : locale === 'zh' ? '福山汽車鐘錶博物館參觀指南' : 'Visit Fukuyama Auto & Clock Museum'} →</a></p>
-          <ul>
-            {nearby.filter(place => !itinerarySlugs.has(place.slug)).map(place => (
-              <li><a class="museum-guide-link" href={localizedPath(`/guides/${place.slug}/`, locale)}>{place[locale].name} →</a></li>
-            ))}
-          </ul>
-          {nearbyItineraries.map(route => (
-            <div class="day-plan reveal">
-              <h3>{route.title[locale]}</h3>
-              <p>{route.description[locale]}</p>
-              <ul>
-                {route.slugs.map(slug => (
-                  <li><a class="museum-guide-link" href={localizedPath(`/guides/${slug}/`, locale)}>{itineraryPlaces.get(slug)![locale].name} →</a></li>
-                ))}
+          {[
+            {route: null, stops: localStops},
+            ...nearbyItineraries.map(route => ({route, stops: route.slugs.map(slug => itineraryPlaces.get(slug)!)}))
+          ].map(({route, stops}) => (
+            <div class:list={['stop-group', route && 'day-plan']} id={route?.slugs.includes('tomonoura-joyato') ? 'tomo-walk' : undefined}>
+              {route && <><h3>{route.title[locale]}</h3><p>{route.description[locale]}</p></>}
+              <ul class="stop-grid">
+                {stops.map(place => {
+                  const photo = place.photo ?? {src:'/images/fukuyama-auto-clock-2012.jpg', width:2816, height:2112};
+                  return (
+                    <li>
+                      <a class="museum-guide-link" href={localizedPath(`/guides/${place.slug}/`, locale)}>
+                        <img src={photo.src} alt={place[locale].name} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                        <span>{place[locale].name}</span>
+                        <i aria-hidden="true">→</i>
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
@@ -496,16 +514,44 @@ const brand = locale === 'en' ? site.nameEn : site.name;
 </BaseLayout>
 
 <style>
+  @media (max-width: 560px) {
+    .site-header__inner { flex-wrap: wrap; gap: 4px 10px; padding-block: 6px; }
+    .site-nav__card { white-space: nowrap; }
+    .lang-switch { margin-inline-start: auto; }
+  }
+  .station-view { margin-top: 1rem; font-size: .875rem; }
+  .station-view summary { cursor: pointer; }
+  .station-view img { margin-top: 1rem; width: 100%; height: auto; }
+  .stop-group { scroll-margin-top: 6rem; }
+  .stop-group:not(.day-plan) { margin-top: 18px; }
+  .stop-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
   .museum-guide-link {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: 38% 1fr auto;
     align-items: center;
-    min-height: 48px;
-    padding: 10px 16px;
-    border: 1px solid currentColor;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    height: 100%;
+    background: var(--paper-pale);
+    border: 1px solid var(--line);
+    gap: clamp(12px, 2vw, 24px);
+    padding-right: 1rem;
+    font-family: "Yu Mincho", "YuMincho", serif;
+    font-size: clamp(1rem, 1.45vw, 1.28rem);
+    line-height: 1.45;
+  }
+  .museum-guide-link img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  .museum-guide-link i { color: var(--vermilion); font-style: normal; }
+  .museum-guide-link:hover { border-color: var(--vermilion); }
+  @media (max-width: 760px) {
+    .stop-grid { grid-template-columns: 1fr; gap: 12px; }
+    .museum-guide-link { padding-right: .65rem; }
   }
   .museum-guide-link:focus-visible { outline: 3px solid #a64635; outline-offset: 3px; }
 </style>

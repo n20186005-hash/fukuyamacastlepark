@@ -58,7 +58,7 @@ export interface LocaleContent {
     eyebrow: string;
     title: string;
     description: string;
-    items: { image: string; width: number; height: number; alt: string; time: string; title: string; text: string; tag: string }[];
+    items: { slug?: string; image?: string; width?: number; height?: number; alt: string; time: string; title: string; text: string; tag: string }[];
     dayPlanTitle: string;
     dayPlanSteps: string[];
   };
@@ -211,9 +211,9 @@ export const content: Record<Locale, LocaleContent> = {
       description: '公園周辺は美術館・歴史博物館が集まる文化ゾーン。時間に余裕があれば、ばらのまち福山の市街地や鞆の浦まで足を延ばせます。',
       items: [
         { image: '/images/sanzoinari-shrine.jpg', width: 1280, height: 853, alt: '三蔵稲荷神社の社殿', time: '城内・徒歩すぐ', title: '三蔵稲荷神社', text: '福山城の北側に鎮座。城郭の石垣と神社の朱が重なる、静かな寄り道です。', tag: '城とあわせて参拝' },
-        { image: '/images/fukuyama-castle-park.jpg', width: 1280, height: 720, alt: '福山城の石垣と天守', time: '徒歩約3〜5分', title: 'ふくやま美術館', text: '城の西側、文化ゾーンにある美術館。庭越しに城を望む時間も楽しめます。', tag: '雨の日にも組みやすい' },
-        { image: '/images/fukuyama-castle-spring.jpg', width: 1280, height: 719, alt: '春の福山城天守', time: '徒歩約5分', title: '広島県立歴史博物館', text: '草戸千軒町遺跡をはじめ、瀬戸内と備後の歴史を深く知れる文化ゾーンの博物館です。', tag: '城下町の背景を知る' },
-        { image: '/images/fukuyama-station-approach.jpg', width: 1280, height: 960, alt: '福山駅北口から見た福山城', time: '駅前から路線バス', title: '鞆の浦', text: '港町の路地、常夜燈、海景色へ。福山城と組み合わせると、城下と港の一日旅になります。', tag: '半日〜一日コース' }
+        { slug: 'fukuyama-museum-of-art', alt: 'ふくやま美術館の芝生に立つ赤いアーチ', time: '徒歩約3〜5分', title: 'ふくやま美術館', text: '城の西側、文化ゾーンにある美術館。庭越しに城を望む時間も楽しめます。', tag: '雨の日にも組みやすい' },
+        { slug: 'kusado-sengen-museum', alt: '広島県立歴史博物館の展示室', time: '徒歩約5分', title: '広島県立歴史博物館', text: '草戸千軒町遺跡をはじめ、瀬戸内と備後の歴史を深く知れる文化ゾーンの博物館です。', tag: '城下町の背景を知る' },
+        { slug: 'tomonoura-joyato', alt: '鞆港の常夜燈と雁木', time: '駅前から路線バス', title: '鞆の浦', text: '港町の路地、常夜燈、海景色へ。福山城と組み合わせると、城下と港の一日旅になります。', tag: '半日〜一日コース' }
       ],
       dayPlanTitle: '一日の組み方',
       dayPlanSteps: ['09:30 福山城', '11:30 文化ゾーン', '13:00 駅南口で昼食', '14:00 鞆の浦へ']
@@ -397,9 +397,9 @@ export const content: Record<Locale, LocaleContent> = {
       description: '公園周邊是美術館、歷史博物館聚集的文化園區。若有餘裕，可延伸至「玫瑰之城」福山的市區，或是鞆之浦。',
       items: [
         { image: '/images/sanzoinari-shrine.jpg', width: 1280, height: 853, alt: '三藏稻荷神社的社殿', time: '城內・步行即達', title: '三藏稻荷神社', text: '坐落於福山城北側。城郭石垣與神社朱紅交疊，是一處安靜的順遊點。', tag: '搭配城一同參拜' },
-        { image: '/images/fukuyama-castle-park.jpg', width: 1280, height: 720, alt: '福山城的石垣與天守', time: '步行約3〜5分', title: '福山美術館', text: '位於城西側文化園區的美術館。也能享受隔著庭園眺望城郭的時光。', tag: '雨天也易安排' },
-        { image: '/images/fukuyama-castle-spring.jpg', width: 1280, height: 719, alt: '春日福山城天守', time: '步行約5分', title: '廣島縣立歷史博物館', text: '可深入認識草戶千軒町遺址，以及瀨戶內與備後歷史的文化園區博物館。', tag: '了解城下町背景' },
-        { image: '/images/fukuyama-station-approach.jpg', width: 1280, height: 960, alt: '從福山站北口望見的福山城', time: '從車站前搭巴士', title: '鞆之浦', text: '港町的小巷、常夜燈與海景。與福山城搭配，便是城下與港口的一日遊。', tag: '半日〜一日行程' }
+        { slug: 'fukuyama-museum-of-art', alt: '福山美術館草坪上的紅色拱門', time: '步行約3〜5分', title: '福山美術館', text: '位於城西側文化園區的美術館。也能享受隔著庭園眺望城郭的時光。', tag: '雨天也易安排' },
+        { slug: 'kusado-sengen-museum', alt: '廣島縣立歷史博物館展廳', time: '步行約5分', title: '廣島縣立歷史博物館', text: '可深入認識草戶千軒町遺址，以及瀨戶內與備後歷史的文化園區博物館。', tag: '了解城下町背景' },
+        { slug: 'tomonoura-joyato', alt: '鞆港的常夜燈與碼頭石階', time: '從車站前搭巴士', title: '鞆之浦', text: '港町的小巷、常夜燈與海景。與福山城搭配，便是城下與港口的一日遊。', tag: '半日〜一日行程' }
       ],
       dayPlanTitle: '一日安排',
       dayPlanSteps: ['09:30 福山城', '11:30 文化園區', '13:00 站南口午餐', '14:00 前往鞆之浦']
@@ -583,9 +583,9 @@ export const content: Record<Locale, LocaleContent> = {
       description: 'Around the park is a cultural zone of art and history museums. With time to spare, extend to the “Rose Town” Fukuyama city center or to Tomonoura on the coast.',
       items: [
         { image: '/images/sanzoinari-shrine.jpg', width: 1280, height: 853, alt: 'The hall of Sanzoinari Shrine', time: 'In the park · a short walk', title: 'Sanzoinari Shrine', text: 'Stands north of Fukuyama Castle. The stone walls and the shrine’s vermilion overlap in a quiet side trip.', tag: 'Worship with the castle' },
-        { image: '/images/fukuyama-castle-park.jpg', width: 1280, height: 720, alt: 'Stone walls and keep of Fukuyama Castle', time: 'About 3–5 min walk', title: 'Fukuyama Art Museum', text: 'An art museum on the cultural zone west of the castle. Enjoy time looking across the garden to the castle.', tag: 'Easy even on a rainy day' },
-        { image: '/images/fukuyama-castle-spring.jpg', width: 1280, height: 719, alt: 'Fukuyama Castle keep in spring', time: 'About 5 min walk', title: 'Hiroshima Prefectural Museum of History', text: 'A cultural-zone museum where you can learn the history of the Seto Inland Sea and Bingo, including the Kusado Sengen town ruins.', tag: 'Learn the castle-town backdrop' },
-        { image: '/images/fukuyama-station-approach.jpg', width: 1280, height: 960, alt: 'Fukuyama Castle seen from the north exit of Fukuyama Station', time: 'Local bus from the station front', title: 'Tomonoura', text: 'Lanes of a port town, a perpetual lighthouse, and sea views. Paired with Fukuyama Castle, it becomes a castle-and-port day trip.', tag: 'Half-day to full-day' }
+        { slug: 'fukuyama-museum-of-art', alt: 'Red arch on the lawn at Fukuyama Museum of Art', time: 'About 3–5 min walk', title: 'Fukuyama Art Museum', text: 'An art museum on the cultural zone west of the castle. Enjoy time looking across the garden to the castle.', tag: 'Easy even on a rainy day' },
+        { slug: 'kusado-sengen-museum', alt: 'Exhibits at Hiroshima Prefectural Museum of History', time: 'About 5 min walk', title: 'Hiroshima Prefectural Museum of History', text: 'A cultural-zone museum where you can learn the history of the Seto Inland Sea and Bingo, including the Kusado Sengen town ruins.', tag: 'Learn the castle-town backdrop' },
+        { slug: 'tomonoura-joyato', alt: 'Stone lantern and landing steps at Tomo Harbour', time: 'Local bus from the station front', title: 'Tomonoura', text: 'Lanes of a port town, a perpetual lighthouse, and sea views. Paired with Fukuyama Castle, it becomes a castle-and-port day trip.', tag: 'Half-day to full-day' }
       ],
       dayPlanTitle: 'How to spend a day',
       dayPlanSteps: ['09:30 Fukuyama Castle', '11:30 Cultural zone', '13:00 Lunch, south exit', '14:00 Head to Tomonoura']
