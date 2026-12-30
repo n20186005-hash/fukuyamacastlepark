@@ -1,0 +1,153 @@
+---
+import { locales, localeMeta, localizedPath, type Locale } from '../i18n';
+import { site } from '../data/site';
+import { mapText as t, travelMapPath, travelRoutes } from '../data/travel-map';
+
+const { locale } = Astro.props as { locale: Locale };
+const language = { ja: 0, zh: 1, en: 2 }[locale];
+const languageNames = { ja: '日本語', zh: '繁體中文', en: 'English' };
+const absolute = (target: Locale) => site.domain + localizedPath(travelMapPath, target);
+const sourceLink = (href: string) => href.startsWith('/') ? localizedPath(href, locale) : href;
+const stopId = (code: string, index: number) => `${code.toLowerCase()}${index + 1}`;
+---
+<!doctype html>
+<html lang={localeMeta[locale].htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title[language]}</title>
+    <meta name="description" content={t.desc[language]} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={absolute(locale)} />
+    {locales.map(target => <link rel="alternate" hreflang={localeMeta[target].htmlLang} href={absolute(target)} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute('ja')} />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content={localeMeta[locale].ogLocale} />
+    <meta property="og:title" content={t.title[language]} />
+    <meta property="og:description" content={t.desc[language]} />
+    <meta property="og:url" content={absolute(locale)} />
+  </head>
+  <body>
+    <header class="shell site-header">
+      <a href={localizedPath('/', locale)}>{t.home[language]}</a>
+      <nav aria-label={t.short[language]} class="languages">
+        {locales.map(target => (
+          <a href={localizedPath(travelMapPath, target)} lang={localeMeta[target].htmlLang}
+            hreflang={localeMeta[target].htmlLang} aria-current={target === locale ? 'page' : undefined}>
+            {languageNames[target]}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main class="shell">
+      <h1>{t.title[language]}</h1>
+      <p class="intro">{t.intro[language]}</p>
+      <figure>
+        <img src="/images/fukuyama-travel-map.svg" alt={t.mapAlt[language]} width="720" height="648" />
+        <figcaption>{t.caption[language]}</figcaption>
+      </figure>
+      <nav aria-labelledby="route-index" class="route-index">
+        <h2 id="route-index">{t.index[language]}</h2>
+        <div class="index-grid">
+          {travelRoutes.map(route => (
+            <div class="index-card" style={`--route: ${route.color}`}>
+              <h3><a href={`#${route.id}`}>{route.labels[language]}</a></h3>
+              <ol>
+                {route.stops.map((stop, index) => (
+                  <li><a href={`#${stopId(route.code, index)}`}><b>{route.code}{index + 1}</b> {stop.names[language]}</a></li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </nav>
+      {travelRoutes.map(route => (
+        <section class="route" id={route.id} style={`--route: ${route.color}`}>
+          <h2>{route.labels[language]}</h2>
+          <p class="time">{route.time[language]}</p>
+          <p>{route.intro[language]}</p>
+          <ol class="stops">
+            {route.stops.map((stop, index) => (
+              <li id={stopId(route.code, index)}>
+                <h3><b>{route.code}{index + 1}</b> {stop.names[language]}</h3>
+                <p>{stop.details[language]}</p>
+                <ul class="links">
+                  {stop.path && <li><a href={localizedPath(stop.path, locale)}>{t.local[language]}</a></li>}
+                  {stop.map && <li><a href={stop.map}>{t.pin[language]}</a></li>}
+                  <li><a href={stop.source}>{t.official[language]}</a></li>
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <p>{route.plan[language]}</p>
+          <ul class="links">
+            {route.links.map(([href, labels]) => <li><a href={sourceLink(href)}>{labels[language]}</a></li>)}
+          </ul>
+        </section>
+      ))}
+      <section class="tips">
+        <h2>{t.tipsTitle[language]}</h2>
+        <ul>{t.tips.map(tip => <li>{tip[language]}</li>)}</ul>
+        <p><a href="https://www.jnto.go.jp/emergency/index.html">JNTO · {t.official[language]}</a></p>
+      </section>
+      <section class="faq">
+        <h2>{t.faqTitle[language]}</h2>
+        {t.faq.map(([question, answer]) => (
+          <details>
+            <summary>{question[language]}</summary>
+            <p>{answer[language]}</p>
+          </details>
+        ))}
+      </section>
+    </main>
+    <footer class="shell"><a href={localizedPath('/', locale)}>{t.home[language]}</a></footer>
+  </body>
+</html>
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) {
+    margin: 0;
+    background: #fbf7ed;
+    color: #242822;
+    font-family: system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  :global(a) { color: #234e50; text-underline-offset: .18em; }
+  :global(a:focus-visible), summary:focus-visible { outline: 3px solid #123e76; outline-offset: 3px; border-radius: .15rem; }
+  .shell { width: min(66rem, calc(100% - 2rem)); margin-inline: auto; }
+  .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid #b9b3a2; }
+  .site-header > a { font-weight: 720; }
+  .languages, .links { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
+  .languages a, .links a { display: inline-flex; align-items: center; min-height: 48px; }
+  [aria-current="page"] { font-weight: 750; }
+  main { padding-block: clamp(1.5rem, 4vw, 3rem); }
+  h1, h2, h3 { line-height: 1.24; }
+  h1 { font-family: ui-serif, Georgia, serif; font-size: clamp(2rem, 6vw, 3.65rem); margin: 0; max-width: 26ch; }
+  h2 { font-size: clamp(1.45rem, 3.5vw, 2.05rem); }
+  h3 { font-size: 1.125rem; }
+  .intro { max-width: 67ch; font-size: 1.08rem; }
+  figure { margin: 1.75rem 0 2.25rem; }
+  figure img { display: block; width: 100%; max-width: 45rem; height: auto; border-radius: .85rem; }
+  figcaption { font-size: .9375rem; margin-top: .55rem; }
+  .index-grid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .index-card { min-width: 0; padding: .85rem; background: #fffdf7; border-top: .28rem solid var(--route); border-radius: .45rem; }
+  .index-card h3 { margin: 0; }
+  .index-card ol, .stops, .links { list-style: none; padding: 0; margin: 0; }
+  .index-card li a { display: flex; align-items: baseline; padding-block: .65rem; min-height: 48px; gap: .55rem; }
+  b { color: var(--route); }
+  .route { margin-block: 2rem; padding-block-start: .25rem; border-top: .3rem solid var(--route); }
+  .route, .stops li { scroll-margin-top: 1rem; }
+  .time { color: var(--route); font-weight: 750; }
+  .stops { padding-inline-start: 1rem; border-inline-start: 1px solid #bbb4a4; }
+  .stops > li { padding-block: .5rem; }
+  .stops h3 { margin-block: .45rem; }
+  .stops p { margin: 0; }
+  .links { margin-block: .15rem; }
+  .tips li { margin-block: .6rem; }
+  details { border-bottom: 1px solid #b9b3a2; }
+  summary { cursor: pointer; padding-block: .85rem; min-height: 48px; font-weight: 700; }
+  details p { margin: 0 0 1rem; }
+  footer { border-top: 1px solid #b9b3a2; padding-block: 1.25rem; }
+</style>

@@ -2,9 +2,10 @@ import type { APIRoute } from 'astro';
 import { attractions } from '../data/attractions';
 import { locales, localizedPath, localeMeta } from '../i18n';
 import { site } from '../data/site';
+import { travelMapPath } from '../data/travel-map';
 
 export const GET: APIRoute = () => {
-  const pages = ['/', ...attractions.map(place => `/guides/${place.slug}/`), '/guides/fukuyama-bonnet-buses/'];
+  const pages = ['/', ...attractions.map(place => `/guides/${place.slug}/`), '/guides/fukuyama-bonnet-buses/', travelMapPath];
   const urls = pages.flatMap(path => {
     const variants = locales.map(locale => ({
       lang: localeMeta[locale].htmlLang,

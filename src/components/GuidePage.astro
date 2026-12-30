@@ -7,6 +7,7 @@ import { site } from '../data/site';
 import { attractions } from '../data/attractions';
 import { nearbyItineraries } from '../data/nearby';
 import { localizedPath } from '../i18n';
+import { travelMapPath } from '../data/travel-map';
 import type { Locale } from '../i18n';
 
 interface Props {
@@ -484,6 +485,7 @@ const brand = locale === 'en' ? site.nameEn : site.name;
             <a href="#nearby">{c.footer.links.nearby}</a>
             <a href="#faq">{c.footer.links.faq}</a>
             <a href="#memory-card">{c.footer.links.card}</a>
+            <a href={localizedPath(travelMapPath, locale)}>{({ ja: "福山の観光マップ", zh: "福山旅遊地圖", en: "Fukuyama travel map" })[locale]}</a>
           </nav>
           <details class="photo-credits">
             <summary>{c.footer.photoSummary}</summary>
